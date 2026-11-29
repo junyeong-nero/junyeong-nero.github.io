@@ -1204,6 +1204,217 @@
           "url": "2026-11-28-%EC%84%9C%EC%9A%B8/"
         }
       ]
+    },
+    "2026-12-26-후쿠오카": {
+      "activities": [
+        {
+          "key": "[\"2026-12-26\", \"하카타 잇소우 본점\", \"food\"]",
+          "date": "2026-12-26",
+          "name": "하카타 잇소우 본점",
+          "activity": "점심 (돈코츠 라멘)",
+          "category": "food",
+          "cuisine": "japanese",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-26\", \"캐널시티 하카타\", \"other\"]",
+          "date": "2026-12-26",
+          "name": "캐널시티 하카타",
+          "activity": "쇼핑·분수쇼",
+          "category": "other",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-26\", \"캐널시티 하카타\", \"walk\"]",
+          "date": "2026-12-26",
+          "name": "캐널시티 하카타",
+          "activity": "쇼핑·분수쇼",
+          "category": "walk",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-26\", \"미정\", \"stay\", \"0:5\"]",
+          "date": "2026-12-26",
+          "name": "미정",
+          "activity": "체크인",
+          "category": "stay",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-26\", \"하카타 모츠나베 오오야마 본점\", \"food\"]",
+          "date": "2026-12-26",
+          "name": "하카타 모츠나베 오오야마 본점",
+          "activity": "저녁 (모츠나베)",
+          "category": "food",
+          "cuisine": "japanese",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-26\", \"나카스 야타이 거리\", \"food\"]",
+          "date": "2026-12-26",
+          "name": "나카스 야타이 거리",
+          "activity": "야타이",
+          "category": "food",
+          "cuisine": "japanese",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-26\", \"나카스 야타이 거리\", \"drink\"]",
+          "date": "2026-12-26",
+          "name": "나카스 야타이 거리",
+          "activity": "야타이",
+          "category": "drink",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"다자이후 텐만구\", \"walk\"]",
+          "date": "2026-12-27",
+          "name": "다자이후 텐만구",
+          "activity": "참배·참배길 구경",
+          "category": "walk",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"미정\", \"food\", \"1:2\"]",
+          "date": "2026-12-27",
+          "name": "미정",
+          "activity": "점심",
+          "category": "food",
+          "cuisine": "other",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"스타벅스 다자이후 오모테산도점\", \"cafe\"]",
+          "date": "2026-12-27",
+          "name": "스타벅스 다자이후 오모테산도점",
+          "activity": "커피",
+          "category": "cafe",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"텐진 지하상가\", \"other\"]",
+          "date": "2026-12-27",
+          "name": "텐진 지하상가",
+          "activity": "쇼핑",
+          "category": "other",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"미정\", \"food\", \"1:6\"]",
+          "date": "2026-12-27",
+          "name": "미정",
+          "activity": "저녁 (미즈타키)",
+          "category": "food",
+          "cuisine": "japanese",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-28\", \"원조 하카타 멘타이쥬\", \"food\"]",
+          "date": "2026-12-28",
+          "name": "원조 하카타 멘타이쥬",
+          "activity": "아침 겸 점심 (멘타이쥬)",
+          "category": "food",
+          "cuisine": "japanese",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-28\", \"오호리공원\", \"walk\"]",
+          "date": "2026-12-28",
+          "name": "오호리공원",
+          "activity": "산책",
+          "category": "walk",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-28\", \"시사이드 모모치 해변공원\", \"walk\"]",
+          "date": "2026-12-28",
+          "name": "시사이드 모모치 해변공원",
+          "activity": "해변 산책",
+          "category": "walk",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-28\", \"후쿠오카 타워\", \"walk\"]",
+          "date": "2026-12-28",
+          "name": "후쿠오카 타워",
+          "activity": "전망대 (해 질 녘)",
+          "category": "walk",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-28\", \"미정\", \"food\", \"2:4\"]",
+          "date": "2026-12-28",
+          "name": "미정",
+          "activity": "저녁",
+          "category": "food",
+          "cuisine": "other",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-29\", \"구시다 신사\", \"walk\"]",
+          "date": "2026-12-29",
+          "name": "구시다 신사",
+          "activity": "참배",
+          "category": "walk",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-29\", \"미정\", \"food\", \"3:1\"]",
+          "date": "2026-12-29",
+          "name": "미정",
+          "activity": "점심",
+          "category": "food",
+          "cuisine": "other",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-29\", \"아뮤플라자 하카타\", \"other\"]",
+          "date": "2026-12-29",
+          "name": "아뮤플라자 하카타",
+          "activity": "쇼핑",
+          "category": "other",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-29\", \"미정\", \"food\", \"3:3\"]",
+          "date": "2026-12-29",
+          "name": "미정",
+          "activity": "저녁",
+          "category": "food",
+          "cuisine": "other",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-29\", \"돈키호테 나카스점\", \"other\"]",
+          "date": "2026-12-29",
+          "name": "돈키호테 나카스점",
+          "activity": "쇼핑",
+          "category": "other",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-30\", \"하카타역\", \"other\"]",
+          "date": "2026-12-30",
+          "name": "하카타역",
+          "activity": "기념품 쇼핑·공항 이동",
+          "category": "other",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        }
+      ]
     }
   },
   "pending": []
