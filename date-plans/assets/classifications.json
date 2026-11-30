@@ -1235,38 +1235,47 @@
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-27\", \"다자이후 텐만구\", \"walk\"]",
+          "key": "[\"2026-12-27\", \"후쿠오카시 박물관\", \"culture\"]",
           "date": "2026-12-27",
-          "name": "다자이후 텐만구",
-          "activity": "참배·참배길 구경",
-          "category": "walk",
+          "name": "후쿠오카시 박물관",
+          "activity": "관람 (금인·후쿠오카 역사)",
+          "category": "culture",
           "cuisine": null,
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-27\", \"미정\", \"food\", \"1:2\"]",
+          "key": "[\"2026-12-27\", \"BOSS E・ZO FUKUOKA\", \"food\"]",
           "date": "2026-12-27",
-          "name": "미정",
-          "activity": "점심",
+          "name": "BOSS E・ZO FUKUOKA",
+          "activity": "점심 (푸드홀)",
           "category": "food",
           "cuisine": "other",
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-27\", \"스타벅스 다자이후 오모테산도점\", \"cafe\"]",
+          "key": "[\"2026-12-27\", \"BOSS E・ZO FUKUOKA\", \"culture\"]",
           "date": "2026-12-27",
-          "name": "스타벅스 다자이후 오모테산도점",
-          "activity": "커피",
+          "name": "BOSS E・ZO FUKUOKA",
+          "activity": "팀랩 포레스트",
+          "category": "culture",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"BOSS E・ZO FUKUOKA\", \"cafe\"]",
+          "date": "2026-12-27",
+          "name": "BOSS E・ZO FUKUOKA",
+          "activity": "커피·휴식",
           "category": "cafe",
           "cuisine": null,
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-27\", \"텐진 지하상가\", \"other\"]",
+          "key": "[\"2026-12-27\", \"후쿠오카 타워\", \"walk\"]",
           "date": "2026-12-27",
-          "name": "텐진 지하상가",
-          "activity": "쇼핑",
-          "category": "other",
+          "name": "후쿠오카 타워",
+          "activity": "전망대 (해 질 녘)",
+          "category": "walk",
           "cuisine": null,
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
@@ -1289,34 +1298,16 @@
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-28\", \"오호리공원\", \"walk\"]",
+          "key": "[\"2026-12-28\", \"마린월드 우미노나카미치\", \"walk\"]",
           "date": "2026-12-28",
-          "name": "오호리공원",
-          "activity": "산책",
+          "name": "마린월드 우미노나카미치",
+          "activity": "수족관",
           "category": "walk",
           "cuisine": null,
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-28\", \"시사이드 모모치 해변공원\", \"walk\"]",
-          "date": "2026-12-28",
-          "name": "시사이드 모모치 해변공원",
-          "activity": "해변 산책",
-          "category": "walk",
-          "cuisine": null,
-          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
-        },
-        {
-          "key": "[\"2026-12-28\", \"후쿠오카 타워\", \"walk\"]",
-          "date": "2026-12-28",
-          "name": "후쿠오카 타워",
-          "activity": "전망대 (해 질 녘)",
-          "category": "walk",
-          "cuisine": null,
-          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
-        },
-        {
-          "key": "[\"2026-12-28\", \"미정\", \"food\", \"2:4\"]",
+          "key": "[\"2026-12-28\", \"미정\", \"food\", \"2:2\"]",
           "date": "2026-12-28",
           "name": "미정",
           "activity": "저녁 (미즈타키)",
