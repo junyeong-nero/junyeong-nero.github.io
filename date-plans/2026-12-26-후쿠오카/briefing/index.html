@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>후쿠오카 연말 여행 브리핑</title>
+<!-- 브리핑은 손으로 쓴 스냅숏이다 (2026-11-30 플랜 기준). 일정이 바뀌면 plans/2026-12-26-후쿠오카.md를 먼저 고치고 여기를 맞춘다. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="">
+<style>
+:root {
+  --bg: #eef1f4; --card: rgba(255, 255, 255, .95); --text: #191f28; --sub: #4e5968; --muted: #8b95a1;
+  --line: #e5e8eb; --blue: #3182f6; --blue-weak: #e8f3ff; --rail: #4e5968; --pin-ring: #ffffff;
+  --shadow: 0 10px 40px rgba(25, 31, 40, .12);
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17171c; --card: rgba(32, 32, 39, .94); --text: #f2f4f6; --sub: #c3c8d0; --muted: #8b95a1;
+    --line: #33333d; --blue: #4c9aff; --blue-weak: rgba(76, 154, 255, .16); --rail: #c3c8d0; --pin-ring: #202027;
+    --shadow: 0 10px 40px rgba(0, 0, 0, .4);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--font);
+  -webkit-font-smoothing: antialiased; letter-spacing: -.01em; }
+a { color: inherit; }
+#map { position: fixed; inset: 0; z-index: 0; background: var(--bg); }
+/* 배경 지도는 OpenFreeMap(키·가입 없음) 벡터 지도다. CARTO 타일은 2026-10부터 키가 없으면 'API KEY REQUIRED'만 그려서 바꿨다 */
+.maplibregl-ctrl-attrib { font-size: 10px; }
+@media (prefers-color-scheme: dark) { .maplibregl-ctrl-attrib { background: rgba(23, 23, 28, .7); color: var(--muted); } .maplibregl-ctrl-attrib a { color: var(--muted); } }
+.deck { position: fixed; inset: 0; z-index: 1; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; }
+.slide { height: 100vh; height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; display: flex;
+  align-items: center; padding: 72px 32px 32px; }
+.card { width: min(440px, 100%); max-height: 100%; overflow-y: auto; background: var(--card);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-radius: 24px; box-shadow: var(--shadow);
+  padding: 28px 28px 24px; }
+.eyebrow { margin: 0; color: var(--blue); font-size: .8125rem; font-weight: 700; letter-spacing: .02em; }
+h1, h2 { margin: 6px 0 10px; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; }
+h1 { font-size: 2.125rem; }
+h2 { font-size: 1.5rem; }
+.lead { margin: 0; color: var(--sub); font-size: .9375rem; line-height: 1.6; }
+.hint { margin: 18px 0 0; color: var(--muted); font-size: .8125rem; }
+.timeline { list-style: none; margin: 18px 0 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 42px 22px 1fr; gap: 8px; align-items: start; padding: 8px 0;
+  border-top: 1px solid var(--line); font-size: .875rem; line-height: 1.45; }
+.timeline .t { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .8125rem; padding-top: 1px; }
+.timeline .n { width: 20px; height: 20px; border-radius: 50%; background: var(--blue); color: #fff; font-size: .6875rem;
+  font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+.timeline .n.off { background: transparent; color: var(--muted); border: 1.5px solid var(--line); }
+.timeline .p { font-weight: 650; }
+.timeline .p a { text-decoration: none; border-bottom: 1px solid var(--line); }
+.timeline .s { display: block; color: var(--muted); font-size: .8125rem; font-weight: 400; }
+.guide { margin-top: 18px; display: grid; gap: 12px; }
+.guide section { padding: 12px 14px; border-radius: 14px; background: var(--blue-weak); }
+.guide h3 { margin: 0 0 4px; font-size: .75rem; font-weight: 700; color: var(--blue); letter-spacing: .02em; }
+.guide p, .guide ul { margin: 0; font-size: .875rem; line-height: 1.55; color: var(--text); }
+.guide ul { padding-left: 1.1em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: .75rem; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 18px; margin-right: 5px; vertical-align: middle; border-top: 3px solid var(--blue); }
+.legend .walk::before { border-top-style: dotted; }
+.legend .tram::before { border-top-style: dashed; }
+.legend .rail::before { border-top: 3px dashed var(--rail); }
+.legend .flight::before { border-top: 2px dotted var(--rail); }
+.days { list-style: none; margin: 16px 0 0; padding: 0; }
+.days li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: .9rem; line-height: 1.45; }
+.days b { color: var(--blue); font-weight: 700; font-size: .8125rem; padding-top: 2px; }
+.tips { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.tips li { font-size: .875rem; line-height: 1.5; }
+.tips b { display: block; font-size: .8125rem; color: var(--blue); }
+table.meals { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .8125rem; line-height: 1.4; }
+table.meals th { text-align: left; color: var(--muted); font-weight: 600; padding: 0 6px 6px 0; }
+table.meals td { border-top: 1px solid var(--line); padding: 8px 6px 8px 0; vertical-align: top; }
+table.meals td:first-child { color: var(--blue); font-weight: 700; white-space: nowrap; }
+.small { margin-top: 12px; color: var(--muted); font-size: .75rem; line-height: 1.5; }
+.hotel { padding: 12px 0; border-top: 1px solid var(--line); font-size: .875rem; line-height: 1.5; }
+.hotel b { display: block; font-size: .9375rem; }
+.hotel span { color: var(--muted); font-size: .8125rem; }
+.check { list-style: none; margin: 14px 0 0; padding: 0; }
+.check li { position: relative; padding: 8px 0 8px 28px; border-top: 1px solid var(--line); font-size: .875rem; line-height: 1.45; }
+.check li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--muted); }
+.top { position: fixed; top: 16px; left: 16px; z-index: 2; display: flex; gap: 8px; }
+.pill { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 18px; background: var(--card);
+  box-shadow: var(--shadow); font-size: .8125rem; font-weight: 600; text-decoration: none; color: var(--text);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font-variant-numeric: tabular-nums; }
+.progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--blue); z-index: 3; transition: width .4s ease; }
+.nav { position: fixed; right: 20px; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 8px; }
+.nav button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--card); color: var(--text);
+  box-shadow: var(--shadow); font-size: 1.1rem; cursor: pointer; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.nav button:disabled { opacity: .35; cursor: default; }
+.pin { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pin i { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; font: 700 12px/22px var(--font);
+  font-style: normal; text-align: center; border: 2px solid var(--pin-ring); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+.pin i.dot { width: 14px; height: 14px; background: var(--rail); }
+.pin b { font-size: 12px; font-weight: 700; color: var(--text); padding: 2px 7px; border-radius: 8px; background: var(--card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
+.pin.region b { font-size: 13px; padding: 4px 10px; border-radius: 12px; }
+.pin.region i { width: 12px; height: 12px; border-width: 2px; }
+@media (max-width: 760px) {
+  .slide { align-items: flex-end; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .card { width: 100%; max-height: 62%; padding: 20px 18px 18px; border-radius: 20px; }
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.3rem; }
+  .nav { display: none; }
+  .pin b { display: none; }
+  .pin.region b { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="map" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+<nav class="top" aria-label="브리핑">
+  <a class="pill" href="../">← 플랜</a>
+  <span class="pill" id="counter" aria-live="polite">1 / 11</span>
+</nav>
+<div class="nav">
+  <button type="button" id="prev" aria-label="이전 장">↑</button>
+  <button type="button" id="next" aria-label="다음 장">↓</button>
+</div>
+
+<main class="deck" id="deck">
+
+<section class="slide" data-view="overview" aria-label="표지">
+  <div class="card">
+    <p class="eyebrow">2026. 12. 26 – 12. 30 · 4박 5일</p>
+    <h1>후쿠오카 연말 여행</h1>
+    <p class="lead">겨울이라 덜 돌아다니고 실내 위주로 짰어요. 숙소 한 곳에서 4박하고, 넘길 때마다 그날 다니는 길이 뒤 지도에 그려져요.</p>
+    <p class="hint">화면을 위로 밀거나 키보드 ↓로 넘겨요.</p>
+  </div>
+</section>
+
+<section class="slide" data-view="overview" aria-label="한눈에 보기">
+  <div class="card">
+    <p class="eyebrow">한눈에 보기</p>
+    <h2>5일을 이렇게 다녀요</h2>
+    <ul class="days">
+      <li><b>12/26 토</b><span>대구에서 17:50 출발, 19:00 후쿠오카 도착. 체크인하고 나카스 야타이(포장마차)에서 늦은 저녁</span></li>
+      <li><b>12/27 일</b><span>모모치 실내 데이. 후쿠오카시 박물관 → 팀랩 포레스트 → 후쿠오카 타워 해 질 녘 → 모츠나베</span></li>
+      <li><b>12/28 월</b><span>멘타이쥬로 아점, 오후엔 마린월드 수족관. 저녁은 미즈타키(닭 냄비)</span></li>
+      <li><b>12/29 화</b><span>숙소 근처 하카타. 구시다 신사·캐널시티·돈코츠 라멘·쇼핑</span></li>
+      <li><b>12/30 수</b><span>하카타역에서 기념품 사고 14:45 귀국, 15:55 대구 도착</span></li>
+    </ul>
+    <p class="small">지도의 큰 글씨가 이번에 가는 동네예요. 하카타역 앞 숙소를 가운데 두고 하루에 한 동네씩 다녀요.</p>
+  </div>
+</section>
+
+<section class="slide" data-view="overview" aria-label="일본 처음이라면">
+  <div class="card">
+    <p class="eyebrow">일본 처음이라면</p>
+    <h2>떠나기 전에 알아 둘 것</h2>
+    <ul class="tips">
+      <li><b>날씨</b>12월 후쿠오카는 평년 낮 12.6℃, 아침 5.8℃예요. 바닷바람이 있어 더 춥게 느껴져요. 코트나 경량 패딩에 니트·머플러를 챙겨요</li>
+      <li><b>입국</b>Visit Japan Web에 여권·항공편·숙소를 미리 넣어 두면 공항에서 QR만 보여 주면 돼요</li>
+      <li><b>돈</b>야타이는 현금만 받는 곳이 있어요. 엔화 현금을 조금 챙겨요</li>
+      <li><b>면세</b>가게에선 세금까지 내고, 출국할 때 공항에서 돌려받아요. 짐을 부치기 전에 세관 확인부터 받아요</li>
+      <li><b>교통</b>지하철·버스는 Suica 같은 IC 카드로 다니면 편해요. 모모치 안에서는 추우니 택시를 타요</li>
+      <li><b>보조배터리</b>1인 2개까지 기내에만 들고 타고, 비행기 안에서는 쓸 수 없어요. 타기 전에 폰을 완충해요</li>
+      <li><b>콘센트</b>11자 모양 A타입, 100V라 변환 어댑터(돼지코)가 있어야 해요</li>
+      <li><b>쓰레기</b>길에 쓰레기통이 거의 없어요. 작은 봉투를 들고 다녀요</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-view="day1" aria-label="12월 26일">
+  <div class="card">
+    <p class="eyebrow">DAY 1 · 12/26 (토)</p>
+    <h2>저녁 비행, 첫 끼는 야타이</h2>
+    <p class="lead">오후에 구미에서 리무진으로 대구공항에 가요. 후쿠오카엔 저녁에 내려서 짐만 두고 나카스 강가 포장마차로 가요.</p>
+    <ol class="timeline">
+      <li><span class="t">14:30</span><span class="n off"></span><span class="p"><a href="https://map.kakao.com/link/search/%EA%B5%AC%EB%AF%B8%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90" target="_blank" rel="noopener">구미종합터미널</a> 공항리무진<span class="s">대구공항까지 약 1시간, 15:30쯤 내려요. 1인 8,000원</span></span></li>
+      <li><span class="t">15:50</span><span class="n">1</span><span class="p"><a href="https://map.kakao.com/link/search/%EB%8C%80%EA%B5%AC%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD" target="_blank" rel="noopener">대구국제공항</a> 출국 수속<span class="s">트리니티항공 17:50 출발. 항공권은 결제 완료</span></span></li>
+      <li><span class="t">19:00</span><span class="n">2</span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.5840466%2C130.4441119&amp;query_place_id=ChIJ77WDdzmQQTURIkskqmPlG7Q" target="_blank" rel="noopener">후쿠오카공항 국제선</a> 도착<span class="s">입국에 1시간쯤(어림). 하카타역까지 직행버스 약 18분·400엔</span></span></li>
+      <li><span class="t">20:40</span><span class="n off"></span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.5853597%2C130.4199384&amp;query_place_id=ChIJbxVMD-CRQTURius479Mmxcc" target="_blank" rel="noopener">시즈테츠 호텔 프레지오 하카타에키마에</a> 체크인<span class="s">하카타역에서 걸어서 8분. 4박해요</span></span></li>
+      <li><span class="t">21:15</span><span class="n off"></span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.5903124%2C130.408459" target="_blank" rel="noopener">나카스 야타이 거리</a> 저녁<span class="s">숙소에서 걸어서 22~24분, 나나쿠마선 약 17분. 돌아올 땐 걸어서 23분, 택시도 괜찮아요</span></span></li>
+    </ol>
+    <div class="guide">
+      <section><h3>나카스에서 할 것</h3><p>강가에 늘어선 야타이(포장마차)에서 라멘·꼬치·오뎅에 한잔해요. 한 집에 오래 있기보다 가볍게 먹고 옮기는 곳이에요. 새벽까지 여는 집도 있어요(예: 나카스 십번 18:00~다음 날 02:30).</p></section>
+      <section><h3>먹는 시간</h3><p>저녁 비행이라 첫 끼가 21시 넘어서예요. 구미나 대구공항에서 가볍게 먹고 타요. 비바람이 불면 쉬는 야타이가 있으니 그땐 숙소 근처 실내 가게로 가요.</p></section>
+    </div>
+    <p class="small">지도는 비행길을 크게 보여 줘요. 공항에서 숙소·야타이까지는 시내 안 짧은 길이에요. 20시대 공항 직행버스 시각은 아직 못 봤어요. 끊겼으면 무료 연결버스로 국내선에 가서 지하철을 타요.</p>
+    <div class="legend"><span class="flight">비행기</span><span>버스</span><span class="walk">걸어서</span></div>
+  </div>
+</section>
+
+<section class="slide" data-view="day2" aria-label="12월 27일">
+  <div class="card">
+    <p class="eyebrow">DAY 2 · 12/27 (일)</p>
+    <h2>모모치 실내 데이</h2>
+    <p class="lead">바닷가 모모치에 볼거리가 모여 있어요. 시내 공립 박물관은 다음 날부터 연말 휴관이라 오늘 가요. 동네 안은 걸으면 20분씩이라 택시로 옮겨요.</p>
+    <ol class="timeline">
+      <li><span class="t">09:35</span><span class="n">1</span><span class="p">숙소 출발<span class="s">박물관까지 택시 21~24분, 대중교통이면 42~46분</span></span></li>
+      <li><span class="t">10:00</span><span class="n">2</span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.589786%2C130.353064&amp;query_place_id=ChIJB8WgHamTQTUR5SOmshzL36k" target="_blank" rel="noopener">후쿠오카시 박물관</a><span class="s">09:30~17:30, 200엔. 12/28부터 휴관이라 이날뿐이에요</span></span></li>
+      <li><span class="t">12:00</span><span class="n">3</span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.5949436%2C130.363646&amp;query_place_id=ChIJwdDAakKTQTURjtpW3lHTCug" target="_blank" rel="noopener">BOSS E・ZO FUKUOKA</a> 점심<span class="s">박물관에서 택시 5분. 3층 푸드홀에서 골라 먹어요</span></span></li>
+      <li><span class="t">13:00</span><span class="n">3</span><span class="p">팀랩 포레스트<span class="s">5층. 성인 2,400~2,700엔(날짜마다 달라요). 운동화를 신어요</span></span></li>
+      <li><span class="t">15:00</span><span class="n">3</span><span class="p">커피·휴식<span class="s">16:15쯤 나와 타워까지 택시 5~6분</span></span></li>
+      <li><span class="t">16:30</span><span class="n">4</span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.5932846%2C130.35151&amp;query_place_id=ChIJAQAEI6qTQTURLZF6YTY7dPk" target="_blank" rel="noopener">후쿠오카 타워</a> 해 질 녘<span class="s">1,000엔. 해는 17:17에 져요</span></span></li>
+      <li><span class="t">18:30</span><span class="n">5</span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.5966724%2C130.4097118&amp;query_place_id=ChIJaRMgauqRQTURiZ3Aw7HH6pc" target="_blank" rel="noopener">하카타 모츠나베 오오야마 본점</a><span class="s">타워에서 버스 312번 20분·306번 29분. 숙소까지는 대중교통 18~20분</span></span></li>
+    </ol>
+    <div class="guide">
+      <section><h3>모모치에서 볼 것</h3><ul><li>후쿠오카시 박물관: 교과서에 나오는 국보 금인 '한위노국왕'이 상설전시 첫 방에 있어요</li><li>팀랩 포레스트: 벽에 비친 동물을 앱으로 '잡아' 모으고, 몸을 움직이는 '운동의 숲'을 해요. 안에는 화장실이 없어요</li><li>후쿠오카 타워: 123m 전망대에서 노을과 야경을 같이 봐요</li></ul></section>
+      <section><h3>먹을 것</h3><p>모츠나베는 소 곱창을 양배추·부추와 끓이는 하카타 냄비예요. 미소·간장 국물을 고르고, 마지막엔 짬뽕면이나 죽으로 마무리해요. 인터넷 예약이 되고 연말엔 12/31·1/1만 쉬어요.</p></section>
+    </div>
+    <p class="small">BOSS E・ZO 시간은 평소 기준(팀랩 11:00~19:00)이라 12/27 시간은 출발 전에 다시 봐요.</p>
+    <div class="legend"><span>택시·버스</span></div>
+  </div>
+</section>
+
+<section class="slide" data-view="day3" aria-label="12월 28일">
+  <div class="card">
+    <p class="eyebrow">DAY 3 · 12/28 (월)</p>
+    <h2>멘타이쥬, 그리고 수족관</h2>
+    <p class="lead">명란 덮밥으로 아점을 먹고 바다 건너 우미노나카미치의 수족관에 가요. 시내에서 멀어서 오가는 데만 2시간쯤 걸려요.</p>
+    <ol class="timeline">
+      <li><span class="t">10:05</span><span class="n">1</span><span class="p">숙소 출발<span class="s">멘타이쥬까지 지하철 공항선 19분, 버스 25분</span></span></li>
+      <li><span class="t">10:30</span><span class="n">2</span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.5912507%2C130.404067&amp;query_place_id=ChIJk7fg25ORQTUR_LiBkFzRC94" target="_blank" rel="noopener">원조 하카타 멘타이쥬</a> 아점<span class="s">연말에도 영업 안내예요. 11:40쯤 나와 버스 25B로 46분·680엔</span></span></li>
+      <li><span class="t">12:30</span><span class="n">3</span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.660851%2C130.363413&amp;query_place_id=ChIJR4tIGrGNQTURRMLEZ9kNOr8" target="_blank" rel="noopener">마린월드 우미노나카미치</a><span class="s">10:00~17:00(입관 16:00), 2,500엔</span></span></li>
+      <li><span class="t">15:30</span><span class="n">1</span><span class="p">숙소로<span class="s">전철 1시간 2분, 버스 1시간 15~21분. 16:30~16:50 도착</span></span></li>
+      <li><span class="t">19:00</span><span class="n off"></span><span class="p">저녁 (미즈타키)<span class="s">가게는 아직 안 정했어요. 연말 휴무가 많아요</span></span></li>
+    </ol>
+    <div class="guide">
+      <section><h3>마린월드에서 볼 것</h3><p>규슈 바다를 재현한 외양 대수조와 해파리·산호초 전시를 보고, 돌고래·바다사자 쇼를 한 번 봐요. 주요 전시와 쇼 1회면 약 2시간이에요. 쇼 시각은 아직 확인 전이에요.</p></section>
+      <section><h3>먹을 것</h3><p>멘타이쥬는 밥 위에 명란젓 한 줄을 통째로 올린 덮밥이에요. 매운맛·소스 양을 골라요. 저녁까지 길어서 수족관 안에서 간식을 먹어도 좋아요.</p></section>
+      <section><h3>멀게 느껴지면</h3><p>수족관 대신 캐널시티·하카타역 실내에서 느긋하게 보내도 돼요.</p></section>
+    </div>
+    <div class="legend"><span>버스</span><span class="rail">지하철·전철</span></div>
+  </div>
+</section>
+
+<section class="slide" data-view="day4" aria-label="12월 29일">
+  <div class="card">
+    <p class="eyebrow">DAY 4 · 12/29 (화)</p>
+    <h2>하카타 한 바퀴</h2>
+    <p class="lead">숙소 근처 하카타에서 보내요. 신사에 들렀다가 쇼핑몰에서 몸을 녹이고, 돈코츠 라멘을 먹어요.</p>
+    <ol class="timeline">
+      <li><span class="t">10:05</span><span class="n">1</span><span class="p">숙소 출발<span class="s">구시다 신사까지 걸어서 21~23분</span></span></li>
+      <li><span class="t">10:30</span><span class="n">2</span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.5929546%2C130.4104589&amp;query_place_id=ChIJV2pTquqRQTURpI1FhH5siaE" target="_blank" rel="noopener">구시다 신사</a><span class="s">캐널시티까지 걸어서 6~8분</span></span></li>
+      <li><span class="t">11:00</span><span class="n">3</span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.5896305%2C130.4109478&amp;query_place_id=ChIJYcOBiZWRQTUR0Rl0ehe67eA" target="_blank" rel="noopener">캐널시티 하카타</a><span class="s">가게 10:00~21:00. 잇소우까지 걸어서 25~26분</span></span></li>
+      <li><span class="t">13:00</span><span class="n">4</span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.586378%2C130.4250999&amp;query_place_id=ChIJAQDdFLaRQTURIXKdwYPcIdA" target="_blank" rel="noopener">하카타 잇소우 본점</a> 라멘<span class="s">연말 휴무일은 확인 전. 아뮤플라자까지 걸어서 10~12분</span></span></li>
+      <li><span class="t">14:30</span><span class="n">5</span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.58981%2C130.4204315&amp;query_place_id=ChIJBVmI6seRQTUR9OtcJluKGVY" target="_blank" rel="noopener">아뮤플라자 하카타</a><span class="s">하카타역 빌딩이에요. 연말 영업시간은 확인 전</span></span></li>
+      <li><span class="t">18:30</span><span class="n off"></span><span class="p">저녁<span class="s">아직 안 정했어요. 12/29부터 쉬는 가게가 늘어요</span></span></li>
+      <li><span class="t">20:30</span><span class="n">6</span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.5939851%2C130.4058456&amp;query_place_id=ChIJU6_Qh5SRQTURhTacOuDrmZo" target="_blank" rel="noopener">돈키호테 나카스점</a><span class="s">영업시간은 확인 전. 숙소까지 지하철 약 19분</span></span></li>
+    </ol>
+    <div class="guide">
+      <section><h3>하카타에서 볼 것</h3><ul><li>구시다 신사: 하카타 사람들이 모시는 신사예요. 하카타 기온 야마카사 축제 장식 수레(가자리야마)가 있어요</li><li>캐널시티: 운하를 따라 지은 큰 쇼핑몰이에요. 가운데 무대에서 분수쇼를 해요</li></ul></section>
+      <section><h3>먹을 것</h3><p>잇소우는 진하고 거품 낀 돈코츠 라멘으로 유명해요. 면 굵기·익힘(바리카타 등)을 골라 주문해요. 쉬거나 줄이 길면 하카타역 안 라멘집으로 바꿔요.</p></section>
+      <section><h3>살 것</h3><p>돈키호테에서 과자·화장품·생활용품을 한 번에 사요. 여권을 챙기면 면세 계산을 할 수 있어요.</p></section>
+    </div>
+    <div class="legend"><span class="walk">걸어서</span><span class="rail">지하철</span></div>
+  </div>
+</section>
+
+<section class="slide" data-view="day5" aria-label="12월 30일">
+  <div class="card">
+    <p class="eyebrow">DAY 5 · 12/30 (수)</p>
+    <h2>기념품 사고 집으로</h2>
+    <p class="lead">숙소에서 하카타역이 가까워요. 기념품을 사고 12:15쯤 공항 직행버스를 타요.</p>
+    <ol class="timeline">
+      <li><span class="t">10:00</span><span class="n off"></span><span class="p">체크아웃<span class="s">하카타역까지 걸어서 8분</span></span></li>
+      <li><span class="t">10:30</span><span class="n off"></span><span class="p"><a href="https://www.google.com/maps/search/?api=1&amp;query=33.5897275%2C130.4207274&amp;query_place_id=ChIJdbP55seRQTURkIu5RT0r4i4" target="_blank" rel="noopener">하카타역</a> 기념품<span class="s">12:15쯤 쓰쿠시구치에서 국제선 직행버스, 약 18분·400엔</span></span></li>
+      <li><span class="t">12:45</span><span class="n">1</span><span class="p">후쿠오카공항 국제선 수속<span class="s">면세품은 짐 부치기 전에 세관 확인부터. 수속 마감 시각은 확인 전</span></span></li>
+      <li><span class="t">14:45</span><span class="n off"></span><span class="p">트리니티항공 출발<span class="s">1시간 10분, 15:55 대구 도착</span></span></li>
+      <li><span class="t">15:55</span><span class="n">2</span><span class="p">대구국제공항 도착<span class="s">16:00 구미 리무진은 못 타요. 다음은 18:30이에요</span></span></li>
+    </ol>
+    <div class="guide">
+      <section><h3>하카타역에서 살 것</h3><p>역 빌딩(아뮤플라자·한큐)과 지하에 명란젓(멘타이코)·과자 가게가 많아요. 하카타역 안 멘타이쥬 지점은 도시락·선물만 팔아요.</p></section>
+      <section><h3>대구에서는</h3><p>18:30 리무진까지 기다리기 길면 동대구역에서 기차로 구미에 가는 길도 있어요. 둘 중 무엇으로 갈지는 아직 정하지 않았어요.</p></section>
+    </div>
+    <div class="legend"><span class="walk">걸어서</span><span>버스</span><span class="flight">비행기</span></div>
+  </div>
+</section>
+
+<section class="slide" data-view="food" aria-label="먹는 순서">
+  <div class="card">
+    <p class="eyebrow">먹는 순서</p>
+    <h2>후쿠오카 대표 음식을 하루씩</h2>
+    <table class="meals">
+      <thead><tr><th></th><th>점심</th><th>간식</th><th>저녁</th></tr></thead>
+      <tbody>
+        <tr><td>12/26</td><td>—</td><td>—</td><td>21:15 야타이<br>라멘·꼬치·오뎅</td></tr>
+        <tr><td>12/27</td><td>BOSS E・ZO 푸드홀</td><td>15:00 커피</td><td>모츠나베 (오오야마)<br>예약 전</td></tr>
+        <tr><td>12/28</td><td>10:30 멘타이쥬<br>아침 겸 점심</td><td>수족관 간식</td><td>미즈타키<br>가게 미정</td></tr>
+        <tr><td>12/29</td><td>돈코츠 라멘 (잇소우)</td><td>—</td><td>미정</td></tr>
+        <tr><td>12/30</td><td>하카타역 기념품</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="small">첫날은 저녁 비행이라 구미나 대구공항에서 가볍게 먹고 타요. 아침은 날마다 숙소 근처에서 간단히 먹어요. 12/27·12/28은 냄비 요리가 이틀 이어지니 12/29 저녁은 다른 메뉴로 골라요.</p>
+  </div>
+</section>
+
+<section class="slide" data-view="hotels" aria-label="숙소">
+  <div class="card">
+    <p class="eyebrow">숙소</p>
+    <h2>한 곳에서 4박해요</h2>
+    <div class="hotel"><b>1 · 시즈테츠 호텔 프레지오 하카타에키마에 (12/26~30, 4박)</b>하카타역 남쪽, 걸어서 8분이에요. 짐을 옮기지 않고 4박 내내 여기서 자요. 공항버스 타는 하카타역이 가깝고, 나카스·텐진은 대중교통으로 20분 안팎이에요.<br><span>15㎡ 금연 · 침대 140cm · 화장실과 분리된 욕실<br>Jalan 리뷰 방 4.3 · 청결 4.3 (814건)<br>체크인 15:00 · 체크아웃 11:00</span></div>
+    <p class="small">아직 예약 전이에요. 라쿠텐에서 4박·2인 95,040엔부터(약 80만 원, 어림)로 가장 쌌어요. 조식 포함은 106,304엔부터예요. 엔화로 결제하고 취소 규정을 확인해요.</p>
+  </div>
+</section>
+
+<section class="slide" data-view="overview" aria-label="떠나기 전 체크">
+  <div class="card">
+    <p class="eyebrow">떠나기 전 체크</p>
+    <h2>미리 해 둘 것</h2>
+    <p class="lead">항공권은 결제했어요. 숙소와 저녁 예약, 리무진 예매가 남았어요.</p>
+    <ul class="check">
+      <li>시즈테츠 호텔 프레지오 하카타에키마에 12/26~30 4박 예약 (취소 규정 확인, 엔화 결제)</li>
+      <li>하카타 모츠나베 오오야마 본점 12/27 18:30 예약</li>
+      <li>12/26 14:30 구미 → 대구공항 리무진 2장 예매</li>
+      <li>12/30 대구공항 → 구미: 18:30 리무진이나 동대구 기차 중 고르기</li>
+      <li>구미종합터미널까지 가는 방법 정하기</li>
+      <li>Agoda 예약 화면에서 발권·편명·위탁 수하물 포함 여부 보기, 국제선 수속 마감 시각 보기</li>
+      <li>12/28 저녁(미즈타키)·12/29 저녁 가게 고르기. 연말 휴무를 보고 골라요</li>
+      <li>12/26 밤 21시 넘어 여는 야타이 골라 두기</li>
+      <li>하카타 잇소우 12/29 영업, BOSS E・ZO 12/27 시간·팀랩 요금, 마린월드 쇼 시각 확인</li>
+      <li>캐널시티 분수쇼 시간, 아뮤플라자·돈키호테 연말 영업시간 확인</li>
+      <li>Visit Japan Web 등록, 엔화 현금, 변환 어댑터, IC 카드 준비</li>
+      <li>출발 직전 날씨와 가게 휴무 다시 보기</li>
+    </ul>
+    <p class="small">시간·가격·휴관은 2026-11-29~30에 확인한 값이에요 (각 시설 공식 안내, 구글맵 화면, Jalan·라쿠텐, 구미시 리무진 안내, 일본 기상청 평년값). 이동 시간은 구글맵 길찾기 화면 값이에요. 자세한 출처는 플랜에 있어요.</p>
+  </div>
+</section>
+
+</main>
+
+<script type="application/json" id="routes">{"mw_back":{"profile":"car","stops":[[33.660851,130.363413],[33.5853597,130.4199384]],"tol":0.0005,"km":18.8,"min":21,"line":[[33.66056,130.36342],[33.6611,130.36257],[33.66,130.36052],[33.66442,130.3619],[33.66381,130.36312],[33.66666,130.36602],[33.67228,130.3791],[33.68009,130.39168],[33.68218,130.39785],[33.68088,130.40081],[33.67572,130.40467],[33.66948,130.41166],[33.65881,130.41847],[33.65844,130.42058],[33.66027,130.42574],[33.65837,130.43218],[33.65697,130.43224],[33.64807,130.42627],[33.63493,130.4196],[33.60903,130.40851],[33.60169,130.41029],[33.59919,130.408],[33.59098,130.41875],[33.58775,130.41873],[33.58761,130.42003],[33.58536,130.42006]]},"airport_bus":{"profile":"car","stops":[[33.5840466,130.4441119],[33.5897275,130.4207274]],"km":3.7,"min":6,"line":[[33.58401,130.44403],[33.5823,130.4453],[33.58162,130.44498],[33.58177,130.4437],[33.58127,130.44279],[33.58352,130.44054],[33.5823,130.43872],[33.58892,130.43079],[33.58455,130.42646],[33.58738,130.42282],[33.58748,130.42114],[33.58941,130.42157],[33.58971,130.42107]]},"arrive_walk":{"profile":"foot","stops":[[33.5897275,130.4207274],[33.5853597,130.4199384]],"km":0.7,"min":9,"line":[[33.58984,130.42063],[33.58994,130.42064],[33.58989,130.42159],[33.58901,130.42154],[33.58902,130.42139],[33.58897,130.42137],[33.58832,130.42132],[33.58558,130.42079],[33.58561,130.42007],[33.58536,130.42006]]},"yatai_walk":{"profile":"foot","stops":[[33.5853597,130.4199384],[33.5903124,130.408459]],"km":1.7,"min":22,"line":[[33.58536,130.42006],[33.58561,130.42007],[33.58719,130.41838],[33.58736,130.41862],[33.58754,130.41837],[33.58765,130.41844],[33.58786,130.41846],[33.58947,130.41855],[33.58957,130.41848],[33.58964,130.41696],[33.5896,130.41674],[33.58965,130.41669],[33.58972,130.41424],[33.58978,130.41404],[33.59032,130.41299],[33.59034,130.4123],[33.59032,130.41209],[33.5902,130.41173],[33.5898,130.41143],[33.58968,130.41141],[33.58976,130.41119],[33.58991,130.41118],[33.59014,130.41095],[33.59047,130.41078],[33.59051,130.41069],[33.59051,130.41055],[33.59039,130.4103],[33.59027,130.41029],[33.59028,130.41013],[33.59039,130.41014],[33.59042,130.40966],[33.59047,130.40959],[33.58997,130.40896],[33.59032,130.40847]]},"museum_taxi":{"profile":"car","stops":[[33.5853597,130.4199384],[33.589786,130.353064]],"km":9.8,"min":9,"line":[[33.58536,130.42006],[33.58761,130.42003],[33.58748,130.42282],[33.59129,130.42683],[33.59471,130.42361],[33.59954,130.41583],[33.60057,130.41251],[33.60175,130.41064],[33.60296,130.40961],[33.60713,130.40847],[33.60764,130.40749],[33.60712,130.40603],[33.60338,130.40041],[33.59969,130.38846],[33.60017,130.38512],[33.59917,130.37959],[33.60009,130.37661],[33.59983,130.37119],[33.60025,130.36706],[33.59697,130.36184],[33.5949,130.35671],[33.59313,130.35754],[33.59198,130.35354],[33.58995,130.35399],[33.58987,130.35369]]},"momochi_taxi":{"profile":"car","stops":[[33.589786,130.353064],[33.5949436,130.363646],[33.5932846,130.35151]],"km":3.7,"min":7,"line":[[33.58987,130.35369],[33.58995,130.35399],[33.59207,130.35352],[33.59383,130.35918],[33.59505,130.35861],[33.59548,130.35892],[33.59699,130.36237],[33.59561,130.36405],[33.59474,130.36404],[33.59465,130.36365],[33.59474,130.36404],[33.59561,130.36405],[33.59696,130.36226],[33.59537,130.35875],[33.59375,130.35921],[33.5921,130.35452],[33.59198,130.35354],[33.59398,130.35301],[33.59351,130.35147]]},"tower_bus":{"profile":"car","stops":[[33.5932846,130.35151],[33.5966724,130.4097118],[33.5853597,130.4199384]],"km":9.4,"min":10,"line":[[33.59351,130.35147],[33.59398,130.35301],[33.59309,130.35334],[33.59401,130.35644],[33.59419,130.35685],[33.5951,130.35642],[33.59689,130.36149],[33.60047,130.36764],[33.59992,130.37099],[33.60017,130.37661],[33.59925,130.37946],[33.60029,130.38534],[33.59985,130.38894],[33.60337,130.40017],[33.60777,130.40764],[33.60703,130.40867],[33.60182,130.41028],[33.59919,130.408],[33.59793,130.40961],[33.59731,130.40899],[33.59655,130.40997],[33.59713,130.4106],[33.59098,130.41875],[33.58775,130.41873],[33.58761,130.42003],[33.58536,130.42006]]},"mw_bus":{"profile":"car","stops":[[33.5912507,130.404067],[33.660851,130.363413]],"tol":0.0005,"km":18.1,"min":20,"line":[[33.59121,130.40396],[33.596,130.39957],[33.59842,130.40158],[33.60081,130.40106],[33.60307,130.39904],[33.60313,130.40016],[33.60908,130.40829],[33.6347,130.41945],[33.64779,130.42601],[33.65581,130.43116],[33.65828,130.43181],[33.66018,130.42572],[33.65831,130.42039],[33.65874,130.41841],[33.66951,130.41143],[33.67567,130.40459],[33.68084,130.40072],[33.6821,130.39783],[33.67998,130.39165],[33.67221,130.37914],[33.66645,130.36579],[33.66,130.36052],[33.6611,130.36257],[33.66056,130.36342]]},"day4_walk":{"profile":"foot","stops":[[33.5853597,130.4199384],[33.5929546,130.4104589],[33.5896305,130.4109478],[33.586378,130.4250999],[33.58981,130.4204315]],"km":4.5,"min":59,"line":[[33.58536,130.42006],[33.58561,130.42007],[33.58719,130.41838],[33.58736,130.41862],[33.58754,130.41837],[33.58765,130.41844],[33.58786,130.41846],[33.58947,130.41855],[33.58957,130.41848],[33.58964,130.41696],[33.5896,130.41674],[33.58965,130.41669],[33.58969,130.41545],[33.58987,130.41545],[33.58991,130.41442],[33.58997,130.41437],[33.58997,130.41417],[33.59005,130.41395],[33.59039,130.41335],[33.59045,130.41334],[33.59056,130.41308],[33.59191,130.41072],[33.59199,130.41068],[33.59204,130.41074],[33.5922,130.41062],[33.59215,130.41045],[33.59234,130.41032],[33.59248,130.41038],[33.59249,130.41047],[33.59275,130.41058],[33.59279,130.41044],[33.5929,130.41035],[33.59279,130.41044],[33.59275,130.41058],[33.59249,130.41047],[33.59248,130.41038],[33.59234,130.41032],[33.59215,130.41045],[33.59142,130.4104],[33.59122,130.41057],[33.59108,130.41056],[33.59051,130.41069],[33.59047,130.41078],[33.59014,130.41095],[33.58991,130.41118],[33.58976,130.41119],[33.58963,130.41106],[33.58976,130.41119],[33.58968,130.41141],[33.5898,130.41143],[33.5902,130.41173],[33.59032,130.41209],[33.59034,130.4123],[33.59032,130.41299],[33.58978,130.41404],[33.58972,130.41424],[33.58965,130.41669],[33.5896,130.41674],[33.58964,130.41696],[33.58958,130.41845],[33.58947,130.41855],[33.58786,130.41846],[33.58784,130.41882],[33.58774,130.4189],[33.58767,130.42009],[33.5876,130.42206],[33.58769,130.42215],[33.58768,130.42242],[33.58756,130.42249],[33.58756,130.42283],[33.5875,130.42293],[33.58614,130.42462],[33.58651,130.42509],[33.58646,130.42516],[33.58643,130.42512],[33.58641,130.42515],[33.58639,130.42509],[33.58646,130.42516],[33.58651,130.42509],[33.58614,130.42462],[33.5875,130.42293],[33.58756,130.42283],[33.58756,130.42249],[33.58764,130.42242],[33.58889,130.42248],[33.58898,130.42222],[33.58985,130.42227],[33.58995,130.42044]]},"depart_walk":{"profile":"foot","stops":[[33.5853597,130.4199384],[33.5897275,130.4207274]],"km":0.7,"min":9,"line":[[33.58536,130.42006],[33.58561,130.42007],[33.58558,130.42079],[33.58832,130.42132],[33.58897,130.42137],[33.58902,130.42139],[33.58901,130.42154],[33.58989,130.42159],[33.58994,130.42064],[33.58984,130.42063]]}}</script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+<script>
+(function () {
+  var deck = document.getElementById('deck');
+  var slides = Array.from(deck.querySelectorAll('.slide'));
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = -1;
+
+  function go(index) {
+    index = Math.max(0, Math.min(slides.length - 1, index));
+    slides[index].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }
+  prev.addEventListener('click', function () { go(current - 1); });
+  next.addEventListener('click', function () { go(current + 1); });
+  addEventListener('keydown', function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey) { return; }
+    var keys = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ' ': 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 };
+    if (event.key === 'Home') { event.preventDefault(); go(0); }
+    else if (event.key === 'End') { event.preventDefault(); go(slides.length - 1); }
+    else if (keys[event.key]) { event.preventDefault(); go(current + keys[event.key]); }
+  });
+
+  // 지도 없이도 글은 다 읽힌다. MapLibre를 못 불러오면 배경색만 남는다.
+  var map = null;
+  var ready = false;
+  var markers = [];
+  var P = {
+    tae: [35.8991087, 128.6392615], fuk: [33.5840466, 130.4441119], hakata: [33.5897275, 130.4207274],
+    hotel: [33.5853597, 130.4199384], yatai: [33.5903124, 130.408459], museum: [33.589786, 130.353064],
+    ezo: [33.5949436, 130.363646], tower: [33.5932846, 130.35151], ooyama: [33.5966724, 130.4097118],
+    mentaiju: [33.5912507, 130.404067], mw: [33.660851, 130.363413], kushida: [33.5929546, 130.4104589],
+    canal: [33.5896305, 130.4109478], issou: [33.586378, 130.4250999], amu: [33.58981, 130.4204315],
+    donki: [33.5939851, 130.4058456]
+  };
+  var REGIONS = [['하카타', [33.5897, 130.4207]], ['나카스', [33.5925, 130.4063]], ['모모치', [33.5933, 130.3515]],
+    ['우미노나카미치', [33.6609, 130.3634]], ['후쿠오카공항', [33.584, 130.4441]]];
+  // 장마다 지도에 올릴 것: 길(routes.json 키 또는 두 점), 번호 핀, 화면에 맞출 범위
+  var VIEWS = {
+    overview: { lines: [['museum_taxi', 'bus'], ['mw_bus', 'bus'], ['airport_bus', 'bus']],
+      regions: true, fit: ['museum', 'mw', 'fuk', 'hakata'] },
+    day1: { lines: [[['tae', 'fuk'], 'flight'], ['airport_bus', 'bus'], ['arrive_walk', 'walk'], ['yatai_walk', 'walk']],
+      pins: [[1, 'tae', '대구공항'], [2, 'fuk', '후쿠오카']], fit: ['tae', 'fuk'] },
+    day2: { lines: [['museum_taxi', 'bus'], ['momochi_taxi', 'bus'], ['tower_bus', 'bus']],
+      pins: [[1, 'hotel', '숙소'], [2, 'museum', '박물관'], [3, 'ezo', 'BOSS E・ZO'], [4, 'tower', '후쿠오카 타워'], [5, 'ooyama', '오오야마']] },
+    day3: { lines: [[['hotel', 'mentaiju'], 'rail'], ['mw_bus', 'bus'], ['mw_back', 'rail']],
+      pins: [[1, 'hotel', '숙소'], [2, 'mentaiju', '멘타이쥬'], [3, 'mw', '마린월드']] },
+    day4: { lines: [['day4_walk', 'walk'], [['donki', 'hotel'], 'rail']],
+      pins: [[1, 'hotel', '숙소'], [2, 'kushida', '구시다 신사'], [3, 'canal', '캐널시티'], [4, 'issou', '잇소우'], [5, 'amu', '아뮤플라자'], [6, 'donki', '돈키호테']] },
+    day5: { lines: [['depart_walk', 'walk'], ['airport_bus', 'bus'], [['fuk', 'tae'], 'flight']],
+      pins: [[1, 'fuk', '후쿠오카'], [2, 'tae', '대구공항']], fit: ['fuk', 'tae'] },
+    food: { regions: true, lines: [['museum_taxi', 'bus'], ['mw_bus', 'bus']], fit: ['museum', 'mw', 'fuk', 'hakata'] },
+    hotels: { lines: [['depart_walk', 'walk'], ['airport_bus', 'bus']], pins: [[1, 'hotel', '숙소'], [0, 'hakata', '하카타역'], [0, 'fuk', '후쿠오카공항']] }
+  };
+  var routes = {};
+  try { routes = JSON.parse(document.getElementById('routes').textContent); } catch (error) { routes = {}; }
+
+  function color(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  var MODES = ['bus', 'tram', 'rail', 'flight', 'walk'];
+  function paint(mode) {
+    // 점선 길이는 선 두께의 배수다. 걷는 길은 둥근 끝으로 점처럼 보이게 한다.
+    var blue = color('--blue');
+    var rail = color('--rail');
+    return {
+      bus: { 'line-color': blue, 'line-width': 5, 'line-opacity': .9 },
+      walk: { 'line-color': blue, 'line-width': 4.5, 'line-opacity': .95, 'line-dasharray': [0, 2] },
+      tram: { 'line-color': blue, 'line-width': 4, 'line-opacity': .9, 'line-dasharray': [2, 1.6] },
+      rail: { 'line-color': rail, 'line-width': 3.5, 'line-opacity': .85, 'line-dasharray': [2.6, 2] },
+      flight: { 'line-color': rail, 'line-width': 2.5, 'line-opacity': .8, 'line-dasharray': [0, 3] }
+    }[mode];
+  }
+  function lngLat(p) { return [p[1], p[0]]; }
+  function arc(a, b) {
+    // 비행기 길은 북쪽으로 살짝 휜 곡선으로 그린다.
+    var mid = [(a[0] + b[0]) / 2 + Math.abs(b[1] - a[1]) * .18, (a[1] + b[1]) / 2];
+    var points = [];
+    for (var i = 0; i <= 48; i++) {
+      var t = i / 48;
+      points.push([(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * mid[0] + t * t * b[0],
+        (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * mid[1] + t * t * b[1]]);
+    }
+    return points;
+  }
+  function geometry(spec, mode) {
+    if (typeof spec === 'string') { return routes[spec] ? routes[spec].line : null; }
+    var a = P[spec[0]];
+    var b = P[spec[1]];
+    return mode === 'flight' ? arc(a, b) : [a, b];
+  }
+  function addPin(number, label, point, region) {
+    var dot = number === 0 || region;
+    var el = document.createElement('span');
+    el.className = 'pin' + (region ? ' region' : '');
+    el.innerHTML = '<i' + (dot ? ' class="dot"' : '') + '>' + (dot ? '' : number) + '</i><b>' + label + '</b>';
+    // 동그라미 가운데가 그 지점에 오게 왼쪽 기준으로 반지름만큼 당긴다.
+    var half = region ? 6 : dot ? 7 : 13;
+    markers.push(new maplibregl.Marker({ element: el, anchor: 'left', offset: [-half, 0] }).setLngLat(lngLat(point)).addTo(map));
+  }
+  function padding() {
+    // 글 카드가 가린 쪽만큼 지도 여백을 둔다. 폰은 아래, 넓은 화면은 왼쪽이 가려진다.
+    // 넘기는 도중에 재면 카드 위치가 어긋나서, 폰은 위치 대신 카드 높이로 잰다.
+    // 핀 이름표가 오른쪽으로 나오고 오른쪽 아래에 넘김 버튼이 있어 그쪽 여백을 넉넉히 둔다.
+    var card = slides[Math.max(current, 0)].querySelector('.card');
+    var pad = innerWidth <= 760
+      ? { top: 72, left: 28, right: 72, bottom: card.offsetHeight + 36 }
+      : { top: 80, left: card.getBoundingClientRect().right + 40, right: 150, bottom: 96 };
+    // 여백이 화면보다 크면 MapLibre가 맞추지 못한다. 지도 칸을 최소 120px은 남긴다.
+    pad.left = Math.min(pad.left, Math.max(0, innerWidth - pad.right - 120));
+    pad.bottom = Math.min(pad.bottom, Math.max(0, innerHeight - pad.top - 120));
+    return pad;
+  }
+  function show(index) {
+    if (!map || !ready) { return; }
+    var view = VIEWS[slides[index].dataset.view] || VIEWS.overview;
+    markers.forEach(function (marker) { marker.remove(); });
+    markers = [];
+    var features = [];
+    var bounds = new maplibregl.LngLatBounds();
+    var extended = 0;
+    function extend(p) { bounds.extend(lngLat(p)); extended++; }
+    (view.lines || []).forEach(function (line) {
+      var points = geometry(line[0], line[1]);
+      if (!points) { return; }
+      features.push({ type: 'Feature', properties: { mode: line[1] },
+        geometry: { type: 'LineString', coordinates: points.map(lngLat) } });
+      if (!view.fit) { points.forEach(extend); }
+    });
+    map.getSource('route').setData({ type: 'FeatureCollection', features: features });
+    (view.pins || []).forEach(function (spec) {
+      addPin(spec[0], spec[2], P[spec[1]], false);
+      if (!view.fit) { extend(P[spec[1]]); }
+    });
+    if (view.regions) { REGIONS.forEach(function (r) { addPin(0, r[0], r[1], true); }); }
+    (view.fit || []).forEach(function (key) { extend(P[key]); });
+    if (!extended) { return; }
+    map.fitBounds(bounds, { padding: padding(), maxZoom: 16, duration: reduce ? 0 : 1100, essential: true });
+  }
+  function activate(index) {
+    if (index === current) { return; }
+    current = index;
+    counter.textContent = (index + 1) + ' / ' + slides.length;
+    progress.style.width = ((index + 1) / slides.length * 100) + '%';
+    prev.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    history.replaceState(null, '', '#' + (index + 1));
+    show(index);
+  }
+
+  if (window.maplibregl) {
+    // OpenFreeMap은 키·가입 없이 쓰는 무료 벡터 지도다. positron이 밝은 미니멀 스타일, dark가 어두운 스타일이다.
+    var dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/' + (dark ? 'dark' : 'positron'),
+      center: [130.4, 33.59], zoom: 10, interactive: false, attributionControl: false });
+    // 출처(OpenFreeMap·OpenMapTiles·OpenStreetMap)는 타일 정보에 들어 있어 따로 적지 않는다.
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'top-right');
+    map.on('load', function () {
+      // 지도를 만지지 않으니 출처 칸이 펼친 채로 남아 폰에서 위쪽 버튼을 가린다. ⓘ로 접어 둔다.
+      var attribution = document.querySelector('.maplibregl-ctrl-attrib');
+      if (attribution) { attribution.classList.remove('maplibregl-compact-show'); }
+      map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      MODES.forEach(function (mode) {
+        map.addLayer({ id: 'route-' + mode, type: 'line', source: 'route', filter: ['==', ['get', 'mode'], mode],
+          layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: paint(mode) });
+      });
+      ready = true;
+      // 확인 스크립트가 지도가 다 불러와졌는지 이 표시로 안다 (date-briefing 스킬 「확인」).
+      document.documentElement.dataset.map = 'ready';
+      if (current >= 0) { show(current); }
+    });
+    var timer;
+    addEventListener('resize', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { var i = current; current = -1; activate(i); }, 200);
+    });
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { activate(slides.indexOf(entry.target)); }
+    });
+  }, { root: deck, threshold: .6 });
+  slides.forEach(function (slide) { observer.observe(slide); });
+
+  addEventListener('hashchange', function () {
+    var target = parseInt(location.hash.slice(1), 10);
+    if (target >= 1 && target <= slides.length && target - 1 !== current) { go(target - 1); }
+  });
+  var start = parseInt(location.hash.slice(1), 10);
+  if (start > 1 && start <= slides.length) { slides[start - 1].scrollIntoView(); }
+  else { activate(0); }
+})();
+</script>
+</body>
+</html>
