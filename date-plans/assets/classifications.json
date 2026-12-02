@@ -1244,21 +1244,21 @@
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-27\", \"BOSS E・ZO FUKUOKA\", \"food\"]",
-          "date": "2026-12-27",
-          "name": "BOSS E・ZO FUKUOKA",
-          "activity": "점심 (푸드홀)",
-          "category": "food",
-          "cuisine": "other",
-          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
-        },
-        {
           "key": "[\"2026-12-27\", \"BOSS E・ZO FUKUOKA\", \"culture\"]",
           "date": "2026-12-27",
           "name": "BOSS E・ZO FUKUOKA",
           "activity": "팀랩 포레스트",
           "category": "culture",
           "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"BOSS E・ZO FUKUOKA\", \"food\"]",
+          "date": "2026-12-27",
+          "name": "BOSS E・ZO FUKUOKA",
+          "activity": "점심 (푸드홀)",
+          "category": "food",
+          "cuisine": "other",
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
