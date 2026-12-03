@@ -1235,57 +1235,66 @@
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-27\", \"후쿠오카시 박물관\", \"culture\"]",
+          "key": "[\"2026-12-27\", \"구시다 신사\", \"walk\"]",
           "date": "2026-12-27",
-          "name": "후쿠오카시 박물관",
-          "activity": "관람 (금인·후쿠오카 역사)",
-          "category": "culture",
-          "cuisine": null,
-          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
-        },
-        {
-          "key": "[\"2026-12-27\", \"BOSS E・ZO FUKUOKA\", \"culture\"]",
-          "date": "2026-12-27",
-          "name": "BOSS E・ZO FUKUOKA",
-          "activity": "팀랩 포레스트",
-          "category": "culture",
-          "cuisine": null,
-          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
-        },
-        {
-          "key": "[\"2026-12-27\", \"BOSS E・ZO FUKUOKA\", \"food\"]",
-          "date": "2026-12-27",
-          "name": "BOSS E・ZO FUKUOKA",
-          "activity": "점심 (푸드홀)",
-          "category": "food",
-          "cuisine": "other",
-          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
-        },
-        {
-          "key": "[\"2026-12-27\", \"BOSS E・ZO FUKUOKA\", \"cafe\"]",
-          "date": "2026-12-27",
-          "name": "BOSS E・ZO FUKUOKA",
-          "activity": "커피·휴식",
-          "category": "cafe",
-          "cuisine": null,
-          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
-        },
-        {
-          "key": "[\"2026-12-27\", \"후쿠오카 타워\", \"walk\"]",
-          "date": "2026-12-27",
-          "name": "후쿠오카 타워",
-          "activity": "전망대 (해 질 녘)",
+          "name": "구시다 신사",
+          "activity": "참배",
           "category": "walk",
           "cuisine": null,
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-27\", \"하카타 모츠나베 오오야마 본점\", \"food\"]",
+          "key": "[\"2026-12-27\", \"캐널시티 하카타\", \"other\"]",
           "date": "2026-12-27",
-          "name": "하카타 모츠나베 오오야마 본점",
-          "activity": "저녁 (모츠나베)",
+          "name": "캐널시티 하카타",
+          "activity": "쇼핑·분수쇼",
+          "category": "other",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"캐널시티 하카타\", \"walk\"]",
+          "date": "2026-12-27",
+          "name": "캐널시티 하카타",
+          "activity": "쇼핑·분수쇼",
+          "category": "walk",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"하카타 잇소우 본점\", \"food\"]",
+          "date": "2026-12-27",
+          "name": "하카타 잇소우 본점",
+          "activity": "점심 (돈코츠 라멘)",
           "category": "food",
           "cuisine": "japanese",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"아뮤플라자 하카타\", \"other\"]",
+          "date": "2026-12-27",
+          "name": "아뮤플라자 하카타",
+          "activity": "쇼핑",
+          "category": "other",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"미정\", \"food\", \"1:4\"]",
+          "date": "2026-12-27",
+          "name": "미정",
+          "activity": "저녁",
+          "category": "food",
+          "cuisine": "other",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"돈키호테 나카스점\", \"other\"]",
+          "date": "2026-12-27",
+          "name": "돈키호테 나카스점",
+          "activity": "쇼핑",
+          "category": "other",
+          "cuisine": null,
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
@@ -1316,66 +1325,48 @@
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-29\", \"구시다 신사\", \"walk\"]",
+          "key": "[\"2026-12-29\", \"BOSS E・ZO FUKUOKA\", \"food\"]",
           "date": "2026-12-29",
-          "name": "구시다 신사",
-          "activity": "참배",
-          "category": "walk",
-          "cuisine": null,
-          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
-        },
-        {
-          "key": "[\"2026-12-29\", \"캐널시티 하카타\", \"other\"]",
-          "date": "2026-12-29",
-          "name": "캐널시티 하카타",
-          "activity": "쇼핑·분수쇼",
-          "category": "other",
-          "cuisine": null,
-          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
-        },
-        {
-          "key": "[\"2026-12-29\", \"캐널시티 하카타\", \"walk\"]",
-          "date": "2026-12-29",
-          "name": "캐널시티 하카타",
-          "activity": "쇼핑·분수쇼",
-          "category": "walk",
-          "cuisine": null,
-          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
-        },
-        {
-          "key": "[\"2026-12-29\", \"하카타 잇소우 본점\", \"food\"]",
-          "date": "2026-12-29",
-          "name": "하카타 잇소우 본점",
-          "activity": "점심 (돈코츠 라멘)",
-          "category": "food",
-          "cuisine": "japanese",
-          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
-        },
-        {
-          "key": "[\"2026-12-29\", \"아뮤플라자 하카타\", \"other\"]",
-          "date": "2026-12-29",
-          "name": "아뮤플라자 하카타",
-          "activity": "쇼핑",
-          "category": "other",
-          "cuisine": null,
-          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
-        },
-        {
-          "key": "[\"2026-12-29\", \"미정\", \"food\", \"3:4\"]",
-          "date": "2026-12-29",
-          "name": "미정",
-          "activity": "저녁",
+          "name": "BOSS E・ZO FUKUOKA",
+          "activity": "점심 (푸드홀)",
           "category": "food",
           "cuisine": "other",
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-29\", \"돈키호테 나카스점\", \"other\"]",
+          "key": "[\"2026-12-29\", \"BOSS E・ZO FUKUOKA\", \"culture\"]",
           "date": "2026-12-29",
-          "name": "돈키호테 나카스점",
-          "activity": "쇼핑",
-          "category": "other",
+          "name": "BOSS E・ZO FUKUOKA",
+          "activity": "팀랩 포레스트",
+          "category": "culture",
           "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-29\", \"BOSS E・ZO FUKUOKA\", \"cafe\"]",
+          "date": "2026-12-29",
+          "name": "BOSS E・ZO FUKUOKA",
+          "activity": "커피·휴식",
+          "category": "cafe",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-29\", \"후쿠오카 타워\", \"walk\"]",
+          "date": "2026-12-29",
+          "name": "후쿠오카 타워",
+          "activity": "전망대 (해 질 녘)",
+          "category": "walk",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-29\", \"하카타 모츠나베 오오야마 본점\", \"food\"]",
+          "date": "2026-12-29",
+          "name": "하카타 모츠나베 오오야마 본점",
+          "activity": "저녁 (모츠나베)",
+          "category": "food",
+          "cuisine": "japanese",
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
