@@ -1320,6 +1320,15 @@
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
+          "key": "[\"2026-12-27\", \"하카타 마치야 후루사토칸\", \"culture\"]",
+          "date": "2026-12-27",
+          "name": "하카타 마치야 후루사토칸",
+          "activity": "전시 관람",
+          "category": "culture",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
           "key": "[\"2026-12-27\", \"캐널시티 하카타\", \"other\"]",
           "date": "2026-12-27",
           "name": "캐널시티 하카타",
@@ -1347,6 +1356,24 @@
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
+          "key": "[\"2026-12-27\", \"후쿠오카시 미술관\", \"culture\"]",
+          "date": "2026-12-27",
+          "name": "후쿠오카시 미술관",
+          "activity": "미술관",
+          "category": "culture",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-27\", \"후쿠오카시 미술관\", \"cafe\"]",
+          "date": "2026-12-27",
+          "name": "후쿠오카시 미술관",
+          "activity": "카페",
+          "category": "cafe",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
           "key": "[\"2026-12-27\", \"아뮤플라자 하카타\", \"other\"]",
           "date": "2026-12-27",
           "name": "아뮤플라자 하카타",
@@ -1356,20 +1383,20 @@
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-27\", \"미정\", \"food\", \"1:4\"]",
+          "key": "[\"2026-12-27\", \"스시갓포 야마나카 JR하카타시티점\", \"food\"]",
           "date": "2026-12-27",
-          "name": "미정",
-          "activity": "저녁",
+          "name": "스시갓포 야마나카 JR하카타시티점",
+          "activity": "저녁 (스시)",
           "category": "food",
-          "cuisine": "other",
+          "cuisine": "japanese",
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-27\", \"돈키호테 나카스점\", \"other\"]",
+          "key": "[\"2026-12-27\", \"하카타역\", \"walk\"]",
           "date": "2026-12-27",
-          "name": "돈키호테 나카스점",
-          "activity": "쇼핑",
-          "category": "other",
+          "name": "하카타역",
+          "activity": "일루미네이션",
+          "category": "walk",
           "cuisine": null,
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
@@ -1392,12 +1419,48 @@
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
-          "key": "[\"2026-12-28\", \"미정\", \"food\", \"2:2\"]",
+          "key": "[\"2026-12-28\", \"스즈카케 본점\", \"cafe\"]",
           "date": "2026-12-28",
-          "name": "미정",
+          "name": "스즈카케 본점",
+          "activity": "차·디저트",
+          "category": "cafe",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-28\", \"하카타 미즈타키 토리덴 하카타 본점\", \"food\"]",
+          "date": "2026-12-28",
+          "name": "하카타 미즈타키 토리덴 하카타 본점",
           "activity": "저녁 (미즈타키)",
           "category": "food",
           "cuisine": "japanese",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-28\", \"캐널시티 하카타\", \"walk\"]",
+          "date": "2026-12-28",
+          "name": "캐널시티 하카타",
+          "activity": "야간 분수쇼",
+          "category": "walk",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-29\", \"스미요시 신사\", \"walk\"]",
+          "date": "2026-12-29",
+          "name": "스미요시 신사",
+          "activity": "참배",
+          "category": "walk",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-29\", \"야나기바시 연합시장\", \"walk\"]",
+          "date": "2026-12-29",
+          "name": "야나기바시 연합시장",
+          "activity": "시장 구경",
+          "category": "walk",
+          "cuisine": null,
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
@@ -1443,6 +1506,24 @@
           "activity": "저녁 (모츠나베)",
           "category": "food",
           "cuisine": "japanese",
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-29\", \"돈키호테 나카스점\", \"other\"]",
+          "date": "2026-12-29",
+          "name": "돈키호테 나카스점",
+          "activity": "쇼핑",
+          "category": "other",
+          "cuisine": null,
+          "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
+        },
+        {
+          "key": "[\"2026-12-29\", \"나카스 야타이 거리\", \"drink\"]",
+          "date": "2026-12-29",
+          "name": "나카스 야타이 거리",
+          "activity": "야타이 2차",
+          "category": "drink",
+          "cuisine": null,
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
         },
         {
