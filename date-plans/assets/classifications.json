@@ -1678,7 +1678,7 @@
           "key": "[\"2026-12-30\", \"하카타역\", \"food\"]",
           "date": "2026-12-30",
           "name": "하카타역",
-          "activity": "브런치",
+          "activity": "브런치·마지막 기념품",
           "category": "food",
           "cuisine": "other",
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
@@ -1687,7 +1687,7 @@
           "key": "[\"2026-12-30\", \"하카타역\", \"other\"]",
           "date": "2026-12-30",
           "name": "하카타역",
-          "activity": "마지막 기념품",
+          "activity": "브런치·마지막 기념품",
           "category": "other",
           "cuisine": null,
           "url": "2026-12-26-%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4/"
