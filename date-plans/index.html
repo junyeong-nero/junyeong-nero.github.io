@@ -528,35 +528,70 @@ body:not(.explorer-ready) .map-pane { display: none; }
 </ul></section>
 </section>
 <section id="records-view" class="records" aria-label="우리의 기록" hidden>
-<div class="records-heading"><div><p class="eyebrow">함께 쌓은 시간</p><h2>우리의 데이트 결산</h2></div><label class="period-label">기간<select id="record-period" aria-label="기록 기간"></select></label></div>
-<p class="record-note">오늘까지의 모든 계획을 바탕으로 함께한 시간과 장소를 돌아봐요.</p>
-<p id="record-status" role="status">일정을 불러오고 있어요.</p>
-<button id="records-retry" type="button" class="soft-button" hidden>다시 불러오기</button>
-<div id="record-stats" class="record-stats" aria-live="polite"></div>
-<section class="record-card" aria-labelledby="category-heading">
-<h3 id="category-heading">데이트 종류</h3>
-<p class="record-note">종류를 누르면 다녀온 곳을 볼 수 있어요. 같은 날 같은 장소·종류는 한 번만 세요.</p>
-<p id="classification-status" class="record-note" role="status"></p>
-<div id="category-board" class="category-board" role="group" aria-label="데이트 종류 선택"></div>
-<details class="visit-details">
-<summary id="category-result-heading" aria-live="polite"></summary>
-<ul id="category-visits" class="category-visits" aria-labelledby="category-result-heading"></ul>
-</details>
-</section>
-<section class="record-card" aria-labelledby="cuisine-heading">
-<h3 id="cuisine-heading">음식 취향</h3>
-<p class="record-note">식사 일정과 메뉴로 나눠요. 나누기 어려운 곳은 기타 음식에 담아요.</p>
-<div id="cuisine-board" class="category-board" role="group" aria-label="음식 종류 선택"></div>
-<details class="visit-details">
-<summary id="cuisine-result-heading" aria-live="polite"></summary>
-<ul id="cuisine-visits" class="category-visits" aria-labelledby="cuisine-result-heading"></ul>
-</details>
-</section>
-<section class="record-card" aria-labelledby="recap-heading"><h3 id="recap-heading">함께 다녀온 곳</h3><p id="recap-hero" class="recap-hero"></p><div id="recap-highlights" class="recap-highlights"></div><p id="map-status" class="record-note"></p><div id="record-map" hidden aria-label="방문 장소 지도"></div><button id="map-retry" class="soft-button" type="button" hidden>지도 다시 불러오기</button><details id="visited-details" class="visit-details" hidden><summary id="visited-heading"></summary><div id="visited-places" class="visited-places" aria-labelledby="visited-heading"></div></details></section>
-<div class="ranking-grid"><section class="record-card"><h3>자주 간 지역</h3><ol id="region-ranking" class="ranking"></ol></section><section class="record-card"><h3>우리의 단골 장소</h3><ol id="place-ranking" class="ranking"></ol></section></div>
-<section class="record-card"><h3 id="timeline-heading">월별 함께한 날</h3><div id="record-timeline"></div></section>
+  <div class="records-heading">
+    <div><p class="eyebrow">함께 쌓은 시간</p><h2>우리의 데이트 기록</h2></div>
+    <label class="period-label">기간<select id="record-period" aria-label="기록 기간"></select></label>
+  </div>
+  <p class="record-note">오늘까지의 일정으로 돌아봐요. 며칠간의 여행도 데이트 한 번으로 세요.</p>
+  <p id="record-status" role="status">일정을 불러오고 있어요.</p>
+  <button id="records-retry" type="button" class="soft-button" hidden>다시 불러오기</button>
+  <div id="record-stats" class="record-stats" aria-live="polite"></div>
+  <p id="classification-status" class="record-note" role="status"></p>
+
+  <section id="discovery" class="record-card" aria-labelledby="discovery-heading" hidden>
+    <h3 id="discovery-heading">새로운 발견</h3>
+    <p id="discovery-summary" class="recap-big"></p>
+    <div class="discovery-rate"><span class="category-track" aria-hidden="true"><span id="discovery-bar"></span></span><strong id="discovery-percent"></strong></div>
+    <p id="discovery-note" class="record-note"></p>
+  </section>
+
+  <section class="record-card" aria-labelledby="footprint-heading">
+    <h3 id="footprint-heading">우리의 발자취</h3>
+    <p id="recap-hero" class="recap-hero"></p>
+    <div class="tabs record-tabs" role="group" aria-label="방문 장소 보기" id="map-tabs" hidden>
+      <button type="button" data-scope="kakao">국내</button>
+      <button type="button" data-scope="google">해외</button>
+      <button type="button" data-scope="all">전체 장소</button>
+    </div>
+    <p id="map-status" class="record-note" role="status"></p>
+    <div id="record-map" hidden aria-label="국내 방문 장소 지도"></div>
+    <div id="world-map" hidden aria-label="해외 방문 장소 지도"></div>
+    <button id="map-retry" class="soft-button" type="button" hidden>지도 다시 불러오기</button>
+    <div id="visited-places" class="visited-places" aria-label="전체 장소 목록" hidden></div>
+    <details id="region-details" class="visit-details" hidden>
+      <summary id="region-heading"></summary>
+      <ul id="region-list" class="region-list"></ul>
+    </details>
+  </section>
+
+  <section class="record-card" id="recap" aria-labelledby="recap-heading" hidden>
+    <h3 id="recap-heading">기억에 남는 순간들</h3>
+    <div id="recap-highlights" class="recap-highlights"></div>
+  </section>
+
+  <section class="record-card" aria-labelledby="category-heading">
+    <h3 id="category-heading">데이트 종류</h3>
+    <p class="record-note">같은 날 같은 장소에서 한 활동은 종류별로 한 번씩 세요.</p>
+    <div id="category-board" class="category-board" role="group" aria-label="데이트 종류 선택"></div>
+    <button type="button" class="soft-button more-categories" id="category-more" aria-expanded="false" aria-controls="category-board" hidden>모든 종류 보기</button>
+    <details class="visit-details">
+      <summary id="category-result-heading" aria-live="polite"></summary>
+      <ul id="category-visits" class="category-visits" aria-labelledby="category-result-heading"></ul>
+    </details>
+  </section>
+  <section class="record-card" aria-labelledby="cuisine-heading">
+    <h3 id="cuisine-heading">음식 취향</h3>
+    <p class="record-note">식사 일정과 메뉴로 나눠요. 나누기 어려운 곳은 기타 음식에 담아요.</p>
+    <div id="cuisine-board" class="category-board" role="group" aria-label="음식 종류 선택"></div>
+    <details class="visit-details">
+      <summary id="cuisine-result-heading" aria-live="polite"></summary>
+      <ul id="cuisine-visits" class="category-visits" aria-labelledby="cuisine-result-heading"></ul>
+    </details>
+  </section>
+  <section class="record-card"><h3 id="timeline-heading">월별 함께한 날</h3><div id="record-timeline"></div></section>
 </section>
 </main>
+
 <script>(function () {
   // 정적 사이트라 '오늘'을 빌드 시각으로 굳히면 다음 배포까지 상한다. 볼 때 정한다.
   var now = new Date();

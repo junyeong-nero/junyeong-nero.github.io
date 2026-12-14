@@ -34,7 +34,12 @@
   display: block; margin: 6px 0 2px; word-break: keep-all; overflow-wrap: anywhere;
   font-size: 1.625rem; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
 }
-.stat small { display: block; color: var(--text-tertiary); font-size: .75rem; line-height: 1.4; }
+#classification-status { margin: 0 0 12px; }
+#record-status:empty, #classification-status:empty { display: none; }
+.discovery-rate { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.discovery-rate .category-track { flex: 1; height: 8px; margin: 0; }
+.discovery-rate strong { color: var(--text-brand); font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+#discovery .record-note { margin-bottom: 0; word-break: keep-all; }
 
 .record-card { min-width: 0; margin-bottom: 12px; padding: 22px; border-radius: var(--r-3xl); background: var(--bg-card); }
 .record-card h3 { margin: 0; font-size: 1.0625rem; line-height: 1.4; letter-spacing: -.01em; }
@@ -53,7 +58,8 @@
 .category-board button[aria-pressed="true"] { background: var(--fill-brand-weak); color: var(--text-brand); }
 .category-all { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
 .category-all strong { font-variant-numeric: tabular-nums; }
-.category-tile > span:first-child { display: block; word-break: keep-all; color: var(--text-secondary); }
+.category-tile > span:first-child { display: block; word-break: keep-all; overflow-wrap: anywhere; color: var(--text-secondary); }
+.more-categories { width: 100%; }
 .category-tile[aria-pressed="true"] > span:first-child { color: inherit; }
 .category-tile > strong {
   display: block; margin-top: 6px; font-size: 1.375rem; font-weight: 700; line-height: 1.25;
@@ -84,12 +90,10 @@
 .category-visit-meta { display: block; margin-top: 2px; color: var(--text-secondary); font-size: .8125rem; }
 .category-arrow { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: var(--text-tertiary); }
 
-/* 함께 다녀온 곳 — Wrapped처럼 한 문장 + 하이라이트 타일 + 지도. 장소 chip(34px pill, 헤어라인)은 접어 둔다 (2026-10-25) */
-.recap-hero { margin: 8px 0 0; word-break: keep-all; }
+/* 새로운 발견과 데이트별 하이라이트 */
+.recap-hero { margin: 6px 0 0; color: var(--text-secondary); font-size: .9375rem; line-height: 1.5; word-break: keep-all; }
 .recap-hero:empty { display: none; }
-.recap-lead { display: block; color: var(--text-secondary); font-size: .9375rem; font-weight: 600; line-height: 1.5; }
-.recap-big { display: block; margin-top: 2px; font-size: 1.375rem; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; }
-.recap-sub { display: block; margin-top: 4px; color: var(--text-secondary); font-size: .875rem; line-height: 1.5; }
+.recap-big { margin: 8px 0 0; font-size: 1.375rem; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; word-break: keep-all; }
 .recap-highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
 .recap-highlights:empty { display: none; }
 .recap-tile {
@@ -105,30 +109,32 @@ a.recap-tile:active { background: var(--fill-secondary); }
   word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
 }
 .recap-note { margin-top: 4px; color: var(--text-tertiary); font-size: .75rem; line-height: 1.45; word-break: keep-all; }
-.record-card #map-status { margin: 16px 0 0; }
-#record-map { height: 280px; margin-top: 12px; overflow: hidden; border-radius: var(--r-xl); background: var(--fill-secondary); }
-.visited-places { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0 4px; }
-.visited-places a {
-  display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px;
+
+/* 우리의 발자취 — 좌표가 없는 곳도 전체 장소에서 볼 수 있다. */
+.record-tabs { margin-top: 16px; }
+.record-tabs button { padding: 0 4px; font-size: .875rem; }
+.record-tabs button[aria-pressed="true"] { background: var(--seg-on); color: var(--text-primary); box-shadow: var(--shadow-1); }
+.record-tabs button:disabled { opacity: .4; cursor: default; }
+.record-card #map-status { margin: 12px 0 0; }
+#record-map, #world-map { position: relative; isolation: isolate; height: 280px; margin-top: 12px; overflow: hidden; border-radius: var(--r-xl); background: var(--fill-secondary); }
+.record-pin { display: grid; place-items: center; width: 28px; height: 28px; }
+.record-pin::before {
+  content: ''; width: 14px; height: 14px; border-radius: var(--r-full); background: var(--pin);
+  box-shadow: 0 0 0 2px var(--pin-ring), var(--shadow-pin);
+}
+.record-pin.fresh::before { background: var(--pin-on); }
+.record-pin:hover::before, .record-pin:focus-visible::before { transform: scale(1.3); }
+.visited-places, .region-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0 4px; margin: 0; list-style: none; }
+.visited-places { max-height: 360px; overflow-y: auto; overscroll-behavior-y: contain; }
+.visited-places a, .region-list li {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; overflow-wrap: anywhere;
   border: 1px solid var(--line-default); border-radius: var(--r-full);
   color: var(--text-primary); font-size: .8125rem; font-weight: 500; letter-spacing: 0;
   transition: background var(--dur-fast) var(--ease);
 }
 .visited-places a:active { background: var(--fill-secondary); }
 
-/* 순위 — 번호 원 + 이름 + 오른쪽 정렬 일수. 1위만 brand-weak */
-.ranking-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
-.ranking { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: rank; }
-.ranking li { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: .9375rem; counter-increment: rank; }
-.ranking li::before {
-  content: counter(rank); display: flex; flex: 0 0 24px; align-items: center; justify-content: center; height: 24px;
-  border-radius: var(--r-full); background: var(--fill-secondary); color: var(--text-secondary);
-  font-size: .75rem; font-weight: 700; font-variant-numeric: tabular-nums;
-}
-.ranking li:first-child::before { background: var(--fill-brand-weak); color: var(--text-brand); }
-.ranking li.empty-record::before { display: none; }
-.ranking li a { min-width: 0; overflow-wrap: anywhere; }
-.ranking li span { margin-left: auto; color: var(--text-secondary); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.region-list li { min-height: 32px; border: 0; background: var(--fill-weak); color: var(--text-secondary); }
 
 /* 월별 함께한 날 — 축선·눈금 없이 값만 단다. 아직 오지 않은 달은 선을 잇지 않는다 */
 .month-chart { display: block; width: 100%; height: auto; margin-top: 12px; overflow: visible; }
@@ -142,10 +148,7 @@ a.recap-tile:active { background: var(--fill-secondary); }
 
 @media (hover: hover) {
   .category-board button:not([aria-pressed="true"]):hover, a.recap-tile:hover, .visited-places a:hover, .soft-button:hover { background: var(--fill-secondary); }
-  .category-visits a:hover .category-visit-title, .ranking li a:hover { text-decoration: underline; text-underline-offset: 3px; }
-}
-@media (min-width: 560px) {
-  .ranking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  .category-visits a:hover .category-visit-title { text-decoration: underline; text-underline-offset: 3px; }
 }
 @media (min-width: 641px) {
   .records h2 { font-size: 1.5rem; }
