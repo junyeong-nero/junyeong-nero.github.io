@@ -26,6 +26,61 @@
 }
 .soft-button:active { background: var(--fill-pressed); }
 
+/* 기간별 리캡. 자동으로 넘기지 않고 내용이 길면 본문만 스크롤한다. */
+#story-open, .story-frame button {
+  border: 0; cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent;
+}
+#story-open { width: 100%; gap: 8px; margin-top: 16px; }
+#story-open:active, .story-nav .hero-cta:active { background: var(--blue-700); }
+html:has(#date-story[open]) { overflow: hidden; }
+#date-story {
+  width: min(440px, 100%); max-width: 100%; height: min(680px, 94vh); height: min(680px, 94dvh);
+  max-height: 100%; margin: auto; border: 0; padding: 0; border-radius: var(--r-3xl);
+  background: var(--bg-card); color: var(--text-primary); box-shadow: var(--shadow-2);
+}
+#date-story::backdrop { background: rgba(0, 0, 0, .56); }
+.story-frame { height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 20px; }
+#story-progress { display: flex; gap: 5px; }
+#story-progress span { flex: 1; height: 4px; border-radius: var(--r-full); background: var(--fill-pressed); }
+#story-progress .seen { background: var(--fill-brand); }
+.story-top { display: flex; align-items: center; gap: 8px; padding: 6px 0 8px; }
+.story-top strong { flex: 1; font-size: .9375rem; }
+#story-count { color: var(--text-secondary); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+#story-close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; color: inherit; background: none; }
+#story-page { overflow: auto; overscroll-behavior: contain; border-radius: var(--r-2xl); background: var(--fill-weak); }
+.story-scene {
+  min-height: 100%; padding: 28px 20px; text-align: center; word-break: keep-all; overflow-wrap: anywhere;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px;
+  animation: story-in var(--dur-base) var(--ease);
+}
+@keyframes story-in { from { opacity: 0; transform: translateY(6px); } }
+.story-scene.cover { background: var(--fill-brand-weak); }
+.story-trail { width: min(220px, 90%); color: var(--text-brand); }
+.story-scene h3 { font-size: 1.125rem; letter-spacing: -.015em; }
+.story-value {
+  color: var(--text-brand); font-size: clamp(2rem, 9vw, 2.5rem); font-weight: 800; line-height: 1.2;
+  letter-spacing: -.035em; font-variant-numeric: tabular-nums;
+}
+.cover .story-value { font-size: clamp(3.5rem, 16vw, 5rem); }
+.story-value.ring { position: relative; width: min(168px, 100%); aspect-ratio: 1; display: grid; place-items: center; }
+.story-value svg { position: absolute; inset: 0; width: 100%; fill: none; stroke: var(--fill-pressed); stroke-width: 7; transform: rotate(-90deg); }
+.story-value circle + circle { stroke: var(--fill-brand); }
+.story-scene p { margin: 0; color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.55; text-wrap: balance; }
+.story-scene ol { margin: 0; padding: 12px 16px; list-style: none; background: var(--bg-card); border-radius: var(--r-xl); text-align: left; }
+.story-scene li { position: relative; padding: 6px 0 6px 20px; font-weight: 600; }
+.story-scene li::before { content: ''; position: absolute; left: 0; top: 13px; width: 8px; height: 8px; border-radius: 50%; background: var(--fill-brand); }
+.story-scene li:not(:last-child)::after { content: ''; position: absolute; left: 3px; top: 23px; bottom: -11px; width: 2px; background: var(--line-default); }
+.story-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.story-notes span { padding: 8px 12px; background: var(--bg-card); border-radius: var(--r-xl); font-size: .875rem; font-weight: 600; }
+.story-scene a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-brand); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.story-nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding-top: 16px; }
+.story-nav button { margin: 0; }
+.story-nav button:disabled { opacity: .4; cursor: default; }
+@media (max-width: 640px) {
+  #date-story { margin: auto 0 0; border-radius: var(--r-3xl) var(--r-3xl) 0 0; width: 100%; }
+  .story-frame { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+}
+
 /* 숫자 요약 — 강조 숫자는 고정폭, 블루는 그래프에만 남긴다 */
 .record-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0 12px; }
 .stat { min-width: 0; padding: 18px 20px; border-radius: var(--r-3xl); background: var(--bg-card); }

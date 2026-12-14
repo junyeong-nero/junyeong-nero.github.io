@@ -126,19 +126,25 @@
         if (previous && previous.plan.url !== url) {
           place.revisited = true;
           const gap = (Date.parse(day.date) - Date.parse(previous.date)) / 86400000;
-          if (gap > 0 && (!reunion || gap >= reunion.gap)) reunion = { day, p, gap };
+          if (gap > 0 && (!reunion || gap >= reunion.gap)) reunion = { day, p, gap, previous };
         }
       }
     }
-    return { trips: [...trips.values()], places: [...places.values()], regions: [...regions], reunion };
+    const dates = [...trips.values()], destinations = [...places.values()];
+    const known = dates.filter(t => t.keys.size);
+    const allNew = known.filter(t => t.fresh === t.keys.size).length;
+    const percent = known.length ? Math.round(100 * allNew / known.length) : 0;
+    return { trips: dates, places: destinations, regions: [...regions], reunion,
+      known: known.length, allNew, percent, fresh: destinations.filter(p => p.fresh).length };
   }
   function render() {
     const complete = days.filter(isDone), current = complete.filter(d => inPeriod(d.date));
     const data = aggregate(complete);
+    data.dayCount = new Set(current.map(d => d.date)).size;
     const pending = new Set(current.filter(day => !day.classified).map(day => day.plan.url)).size;
     const unclassified = pending > 0 && pending === data.trips.length;
     const cards = [
-      ['함께한 날', new Set(current.map(d => d.date)).size + '일'],
+      ['함께한 날', data.dayCount + '일'],
       ['데이트 횟수', data.trips.length + '번'],
       ['다녀온 장소', unclassified ? '—' : data.places.length + '곳'],
       ['다녀온 지역', unclassified ? '—' : data.regions.length + '개']
@@ -169,22 +175,18 @@
     renderCategories(current);
     renderCuisines(current);
   }
-  function renderDiscovery({ trips, places }) {
-    const known = trips.filter(t => t.keys.size);
-    $('discovery').hidden = !known.length;
-    if (!known.length) return;
-    const allNew = known.filter(t => t.fresh === t.keys.size).length;
-    const percent = Math.round(100 * allNew / known.length);
-    $('discovery-summary').textContent = allNew === known.length
-      ? `데이트 ${known.length}번 모두 처음 가는 곳만 들렀어요`
-      : allNew ? `데이트 ${known.length}번 중 ${allNew}번은 모든 장소가 처음이었어요` : '매번 익숙한 곳도 함께 들렀어요';
+  function renderDiscovery({ trips, places, known, allNew, percent, fresh }) {
+    $('discovery').hidden = !known;
+    if (!known) return;
+    $('discovery-summary').textContent = allNew === known
+      ? `데이트 ${known}번 모두 처음 가는 곳만 들렀어요`
+      : allNew ? `데이트 ${known}번 중 ${allNew}번은 모든 장소가 처음이었어요` : '매번 익숙한 곳도 함께 들렀어요';
     $('discovery-percent').textContent = `${percent}%`;
     $('discovery-bar').style.width = `${percent}%`;
-    const fresh = places.filter(p => p.fresh).length;
     const back = places.filter(p => p.revisited).length;
     $('discovery-note').textContent = `처음 기록한 장소는 ${fresh}곳이에요.` +
       (back ? ` ${fresh === places.length ? '그중 ' : ''}${back}곳은 다른 데이트에서 다시 찾았어요.` : '') +
-      (known.length < trips.length ? ' 장소 기록이 있는 데이트만 비교했어요.' : '');
+      (known < trips.length ? ' 장소 기록이 있는 데이트만 비교했어요.' : '');
   }
 
   function renderFootprints({ places, regions }) {
@@ -214,9 +216,9 @@
     // '평소 다니던 곳'은 지금까지 다녀온 모든 장소 좌표의 중앙값이다. 평균은 먼 여행 한 번에 끌려간다.
     // 거리는 직선이고, 30km 안쪽이면 멀리 갔다고 하지 않는다.
     const points = complete.flatMap(day => day.places.filter(hasPoint).map(p => p.point));
+    let far = null;
     if (points.length >= 3) {
       const home = [median(points.map(p => p[0])), median(points.map(p => p[1]))];
-      let far = null;
       records.forEach(day => day.places.filter(hasPoint).forEach(p => {
         const d = km(home, p.point);
         if (!far || d >= far.d) far = { d, day, p };
@@ -231,11 +233,115 @@
       const { day, p, gap } = data.reunion;
       cards.push(['다시 찾은 곳', p.name, `${dayLabel(day.date)} · ${gap}일 만에 다시 갔어요`, link(day)]);
     }
+    prepareStory(records, data, far);
     $('recap').hidden = !cards.length;
     $('recap-highlights').innerHTML = cards.map(([label, value, note, href]) =>
       `<a class="recap-tile" href="${esc(href)}"><span class="recap-label">${esc(label)}</span>` +
       `<strong class="recap-value">${esc(value)}</strong><span class="recap-note">${esc(note)}</span></a>`).join('');
   }
+
+  // 장소가 달라도 같은 날 함께 즐긴 활동 조합을 찾는다. 한 날짜는 한 표만 준다.
+  function favoritePair(records) {
+    const pairs = new Map();
+    for (const day of records) {
+      const ids = new Set(day.activities.map(a => a.category));
+      const kinds = categories.filter(([id]) => ids.has(id) && id !== 'stay' && id !== 'other');
+      kinds.forEach(([id, label], i) => {
+        for (const [other, second] of kinds.slice(i + 1)) {
+          const key = id + '+' + other;
+          if (!pairs.has(key)) pairs.set(key, { label: `${label} + ${second}`, ids: [id, other], dates: new Set() });
+          const pair = pairs.get(key);
+          pair.dates.add(day.date);
+          pair.day = day;
+        }
+      });
+    }
+    return [...pairs.values()].sort((a, b) => b.dates.size - a.dates.size)[0];
+  }
+
+  const story = $('date-story');
+  let pages = [], pageIndex = 0;
+  function prepareStory(records, data, far) {
+    const scenes = records.filter(day => day.places.length);
+    pages = [];
+    $('story-open').hidden = !scenes.length;
+    if (!scenes.length) return;
+    const period = $('record-period').selectedOptions[0].textContent.replace(/ 전체$/, '');
+    $('story-label').textContent = `${period} 리캡 보기`;
+    $('story-period').textContent = `${period} 우리의 리캡`;
+    const scene = (title, day, stops) => ({ title, day, value: dayLabel(day.date), text: day.plan.title,
+      stops: stops.map(p => p.name) });
+    pages.push({ title: '우리가 함께한 시간', value: `${data.dayCount}일`,
+      text: `${data.trips.length}번의 데이트로 채웠어요.`,
+      notes: [`다녀온 장소 ${data.places.length}곳`, `함께한 지역 ${data.regions.length}개`], cover: true });
+    pages.push(scene(scenes.length === 1 ? '우리의 하루' : '첫 장면', scenes[0], scenes[0].places.slice(0, 3)));
+    pages.push({ title: '처음 가는 곳만 고른 날들', value: `${data.percent}%`, percent: data.percent,
+      text: data.allNew ? `장소를 기록한 데이트 ${data.known}번 중 ${data.allNew}번은 들른 곳이 모두 처음이었어요.`
+        : '이번에는 데이트마다 전에 가 본 곳도 들렀어요.',
+      notes: [`새로 발견한 장소 ${data.fresh}곳`] });
+    const pair = favoritePair(records);
+    if (pair && pair.dates.size >= 2) {
+      const stops = pair.ids.map(id => pair.day.activities.find(a => a.category === id && pair.day.places.some(p => p.name === a.name))?.name);
+      pages.push({ title: '우리가 자주 즐긴 조합', value: pair.label,
+        text: `두 가지를 함께 즐긴 날이 ${pair.dates.size}일이에요. ${dayLabel(pair.day.date)}에도 그랬어요.`,
+        stops: [...new Set(stops.filter(Boolean))], day: pair.day });
+    }
+    if (far && far.d >= 30) pages.push({ title: '가장 멀리 떠난 날', value: `${Math.round(far.d).toLocaleString('ko-KR')}km`,
+      text: `${dayLabel(far.day.date)}, 평소 다니던 곳에서 직선으로 이만큼 떨어진 곳까지 갔어요.`,
+      notes: [far.p.region, far.p.name].filter(Boolean), day: far.day });
+    if (data.reunion) {
+      const { day, previous, gap, p } = data.reunion;
+      pages.push({ title: '다시 찾은 곳', value: p.name, text: `${gap}일 만에 다시 들렀어요.`,
+        notes: [`${dayLabel(previous.date)} → ${dayLabel(day.date)}`], day });
+    }
+    const last = scenes.at(-1);
+    if (scenes.length > 1) pages.push(scene('마지막 장면', last, last.places.slice(-3)));
+  }
+
+  function showPage(index) {
+    if (index < 0 || index >= pages.length) return;
+    pageIndex = index;
+    const { title, value, text, stops, notes, day, cover, percent } = pages[index];
+    $('story-progress').innerHTML = pages.map((_, i) => `<span class="${i <= index ? 'seen' : ''}"></span>`).join('');
+    $('story-count').textContent = `${index + 1} / ${pages.length}`;
+    $('story-prev').disabled = !index;
+    $('story-next').textContent = index === pages.length - 1 ? '처음부터 다시 보기' : '다음';
+    const ring = percent === undefined ? '' : `<svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="${percent} 100"/></svg>`;
+    $('story-page').innerHTML = `<article class="story-scene${cover ? ' cover' : ''}">
+      ${cover ? `<svg class="story-trail" viewBox="0 0 220 78" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 56C52 56 52 20 83 23S126 69 104 69C77 69 115 20 154 35Q172 41 193 36" stroke-dasharray="2 6"/>
+        <circle cx="14" cy="56" r="6"/><circle cx="14" cy="56" r="2" fill="currentColor"/>
+        <path fill="currentColor" d="M193 34C167 18 178 0 193 13C208 0 219 18 193 34Z"/>
+      </svg>` : ''}
+      <h3><span class="sr-only">${index + 1} / ${pages.length} · </span>${esc(title)}</h3>
+      <strong class="story-value${ring ? ' ring' : ''}">${ring}${esc(value)}</strong>
+      <p>${esc(text)}</p>
+      ${stops?.length ? `<ol>${stops.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+      ${notes ? `<div class="story-notes">${notes.map(n => `<span>${esc(n)}</span>`).join('')}</div>` : ''}
+      ${day ? `<a href="${esc(link(day))}">그날 일정 보기</a>` : ''}
+    </article>`;
+    $('story-page').scrollTop = 0;
+  }
+  $('story-open').addEventListener('click', () => { showPage(0); story.showModal(); });
+  $('story-close').addEventListener('click', () => story.close());
+  $('story-prev').addEventListener('click', () => showPage(pageIndex - 1));
+  $('story-next').addEventListener('click', () => showPage((pageIndex + 1) % pages.length));
+  story.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowRight') showPage(pageIndex + 1);
+    if (event.key === 'ArrowLeft') showPage(pageIndex - 1);
+  });
+  let touchStart;
+  story.addEventListener('touchstart', e => { touchStart = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  story.addEventListener('touchend', e => {
+    if (!touchStart) return;
+    const dx = e.changedTouches[0].clientX - touchStart.clientX;
+    const dy = e.changedTouches[0].clientY - touchStart.clientY;
+    if (Math.abs(dx) > Math.max(50, Math.abs(dy))) showPage(pageIndex + (dx < 0 ? 1 : -1));
+    touchStart = null;
+  });
+
   function renderCategories(records) {
     const entries = [...new Map(records.flatMap(day => day.activities).map(a => [a.key, a])).values()]
       .sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name, 'ko'));
@@ -429,6 +535,7 @@
   });
   function showView(view) {
     const records = view === 'records';
+    if (!records && story.open) story.close();
     $('schedule-view').hidden = records; $('records-view').hidden = !records;
     document.querySelectorAll('[data-home-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.homeView === view)));
     if (records) { if (loaded) render(); else load(); }

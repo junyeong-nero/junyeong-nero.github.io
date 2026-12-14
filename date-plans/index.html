@@ -535,6 +535,27 @@ body:not(.explorer-ready) .map-pane { display: none; }
   <p class="record-note">오늘까지의 일정으로 돌아봐요. 며칠간의 여행도 데이트 한 번으로 세요.</p>
   <p id="record-status" role="status">일정을 불러오고 있어요.</p>
   <button id="records-retry" type="button" class="soft-button" hidden>다시 불러오기</button>
+  <button type="button" id="story-open" class="hero-cta" aria-haspopup="dialog" aria-controls="date-story" hidden>
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>
+    <span id="story-label">우리의 리캡 보기</span>
+  </button>
+  <dialog id="date-story" aria-labelledby="story-period">
+    <div class="story-frame">
+      <div id="story-progress" aria-hidden="true"></div>
+      <div class="story-top">
+        <strong id="story-period"></strong>
+        <span id="story-count"></span>
+        <button type="button" id="story-close" aria-label="리캡 닫기" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div id="story-page" aria-live="polite" aria-atomic="true"></div>
+      <div class="story-nav">
+        <button type="button" id="story-prev" class="soft-button">이전</button>
+        <button type="button" id="story-next" class="hero-cta">다음</button>
+      </div>
+    </div>
+  </dialog>
   <div id="record-stats" class="record-stats" aria-live="polite"></div>
   <p id="classification-status" class="record-note" role="status"></p>
 
