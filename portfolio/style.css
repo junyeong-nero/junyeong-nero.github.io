@@ -373,6 +373,8 @@ a.nav-item:hover {
     transition: border-color var(--dur-base) var(--ease);
 }
 
+.publication-card + .publication-card { margin-top: 12px; }
+
 .publication-card:hover { border-color: var(--ink); }
 
 .pub-icon { display: none; }
@@ -391,6 +393,27 @@ a.nav-item:hover {
     font-size: 15px;
     line-height: 1.5;
     max-width: 52rem;
+}
+
+.pub-content p.pub-meta {
+    color: var(--fg-tertiary);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.pub-meta .date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--fg-tertiary);
+}
+
+.pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 12px;
 }
 
 .pub-link {
