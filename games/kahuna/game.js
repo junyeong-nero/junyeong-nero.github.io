@@ -3,7 +3,7 @@ import { createDuel } from '../shared/duel.js';
 import { ISLAND_SHAPES, islandIcon, islandTargets, selectedMoves } from './interaction.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { phase: 'idle', match: null, draft: null, me: 0, selected: new Set(), moves: [], mode: 'build', feedback: '', timer: 0, lastMove: '' };
+const state = { phase: 'idle', match: null, draft: null, me: 0, selected: new Set(), moves: [], mode: 'build', feedback: '', timer: 0, lastMove: '', changes: null };
 const myTurn = () => state.phase === 'play' && state.match.turn === state.me;
 const isPvp = () => duel.mode === 'pvp';
 const opponent = () => isPvp() ? '상대' : 'AI';
@@ -23,7 +23,7 @@ const duel = createDuel({
     clearTimeout(state.timer);
     Object.assign(state, {
       phase: 'play', match: createGame(seed), me: mode === 'pvp' && !duel.isHost ? 1 : 0,
-      lastMove: '파랑은 나, 주황은 상대예요.',
+      lastMove: '파랑은 나, 주황은 상대예요.', changes: null,
     });
     resetDraft();
     startTurn();
@@ -66,7 +66,7 @@ function geometry(edge) {
 }
 
 function renderBoard() {
-  const { draft, me } = state;
+  const { draft, me, changes } = state;
   const control = owners(draft.bridges);
   const moves = myTurn() ? selectedMoves(draft, me, [...state.selected], state.mode) : [];
   const targets = islandTargets(moves);
@@ -74,10 +74,13 @@ function renderBoard() {
   const edges = EDGES.map((ends, edge) => {
     const owner = draft.bridges[edge], valid = moves.some((move) => move.edge === edge);
     const g = geometry(edge), names = ends.map((i) => ISLANDS[i].name).join('–');
-    return `<g class="bridge ${owner === -1 ? 'empty' : color(owner)} ${valid ? 'available' : ''}"
+    // 직전 턴에 놓이거나 사라진 다리를 지도에서 바로 알아볼 수 있게 표시한다.
+    const recent = !changes ? '' : changes.built.has(edge) && owner === changes.by ? 'fresh'
+      : changes.removed.has(edge) && owner === -1 ? `gone was-${color(changes.removed.get(edge))}` : '';
+    return `<g class="bridge ${owner === -1 ? 'empty' : color(owner)} ${valid ? 'available' : ''} ${recent}"
       data-edge="${edge}" role="button" tabindex="${valid ? 0 : -1}" aria-disabled="${!valid}"
       ${valid ? '' : 'aria-hidden="true"'} aria-label="${names} ${state.mode === 'build' ? '다리 놓기' : '상대 다리 제거'}">
-      <path class="route" d="${g.path}"/><path class="bridge-line" d="${g.path}"/>
+      <path class="route" d="${g.path}"/><path class="casing" d="${g.path}"/><path class="bridge-line" d="${g.path}"/>
       <path class="hit-area" d="${g.path}"/>
       <title>${names} · ${owner === -1 ? '빈 연결선' : owner === me ? '내 다리' : '상대 다리'}</title>
     </g>`;
@@ -88,6 +91,12 @@ function renderBoard() {
     const active = destination || pick;
     const mine = LINKS[i].filter((edge) => draft.bridges[edge] === me).length;
     const theirs = LINKS[i].filter((edge) => draft.bridges[edge] === 1 - me).length;
+    // 연결선마다 점 하나: 내 다리 · 섬을 얻는 데 필요한 자리 · 빈 연결선 · 상대 다리 순서.
+    const open = LINKS[i].length - mine - theirs, need = majority(i) - mine;
+    const want = need > 0 && need <= open ? need : 0;
+    const pips = [['mine', mine], ['want', want], ['open', open - want], ['theirs', theirs]]
+      .flatMap(([kind, n]) => Array(n).fill(kind))
+      .map((kind, j, all) => `<circle class="pip ${kind}" cx="${(j - (all.length - 1) / 2) * 11}" cy="53" r="4"/>`).join('');
     const label = `${island.name}: ${owner === -1 ? '미점유' : owner === me ? '내 섬' : '상대 섬'}, 다리 ${majority(i)}개 필요, 나 ${mine}개, 상대 ${theirs}개${destination ? state.mode === 'build' ? ' · 여기로 연결' : ' · 이 다리 제거' : pick ? ' · 카드 선택' : ''}`;
     return `<g class="island ${owner === -1 ? 'neutral' : color(owner)} ${selectedIslands.has(i) ? 'selected' : ''} ${destination ? 'destination' : ''} ${pick ? 'has-card' : ''}"
       data-island="${i}" transform="translate(${island.x} ${island.y})" role="${active ? 'button' : 'img'}"
@@ -95,7 +104,7 @@ function renderBoard() {
       <rect class="island-hit" x="-48" y="-34" width="96" height="90" rx="6"/>
       <path class="land" d="${ISLAND_SHAPES[i]}"/>
       <text class="island-name" y="40">${island.name}</text>
-      <text class="island-need" y="54">${owner === me ? '내 섬 ✓' : owner === 1 - me ? '상대 섬' : `${majority(i) - mine}개 더`}</text>
+      ${pips}
       ${destination ? `<g class="target-mark" transform="translate(34 -26)"><circle r="12"/><text y="5">${state.mode === 'build' ? '+' : '−'}</text></g>` : ''}
       <title>${label}</title>
     </g>`;
@@ -126,16 +135,16 @@ function render() {
   $('me-score').textContent = match.scores[me];
   $('opp-score').textContent = match.scores[1 - me];
   $('me-count').textContent = `섬 ${totals.islands[me]} · 다리 ${totals.bridges[me]}`;
-  $('opp-count').textContent = `섬 ${totals.islands[1 - me]} · 다리 ${totals.bridges[1 - me]}`;
+  $('opp-count').textContent = `섬 ${totals.islands[1 - me]} · 다리 ${totals.bridges[1 - me]} · 카드 ${match.hands[1 - me].length}`;
   $('opp-name').textContent = opponent();
   $('round').textContent = `${match.round} / 3`;
   $('round-label').textContent = final ? `추가 턴 ${match.finalTurns}회 남음`
     : match.round < 3 ? `${match.round}라운드 · 승자 ${match.round}점` : '마지막 · 섬 수 차이';
-  $('turn-status').textContent = state.phase === 'over' ? '게임 종료'
-    : `${mine ? '내 차례' : `${opponent()} 차례`} · ${state.feedback || state.lastMove}`;
+  $('turn-pill').textContent = state.phase === 'over' ? '게임 종료' : mine ? '내 차례' : `${opponent()} 차례`;
+  $('turn-pill').classList.toggle('waiting', !mine);
+  $('turn-status').textContent = state.phase === 'over' ? '' : state.feedback || state.lastMove;
   renderBoard();
   $('hand-count').textContent = `${draft.hands[me].length}장`;
-  $('opp-hand').textContent = `${opponent()} ${match.hands[1 - me].length}장`;
   $('hand').innerHTML = [...draft.hands[me]].sort((a, b) => a - b).map((id) => `<button type="button"
     class="island-card ${state.selected.has(id) ? 'selected' : ''}" data-hand="${id}"
     aria-label="${ISLANDS[CARDS[id].island].name} 카드" aria-pressed="${state.selected.has(id)}" ${mine ? '' : 'disabled'}>
@@ -260,6 +269,13 @@ function takeTurn(player, action) {
   const removed = action.moves.filter((move) => move.type === 'remove').length;
   const summary = [built ? `다리 ${built}개 놓음` : '', removed ? `다리 ${removed}개 제거` : ''].filter(Boolean).join(', ');
   state.lastMove = `${name}: ${summary || (action.draw === null ? '뽑기 건너뜀' : '카드 1장 뽑음')}`;
+  const before = state.match.bridges;
+  state.changes = { by: player, built: new Set(), removed: new Map() };
+  result.state.bridges.forEach((owner, edge) => {
+    if (owner === before[edge]) return;
+    if (owner === player) state.changes.built.add(edge);
+    else state.changes.removed.set(edge, before[edge]);
+  });
   const scored = result.state.history.length > state.match.history.length;
   state.match = result.state;
   resetDraft();

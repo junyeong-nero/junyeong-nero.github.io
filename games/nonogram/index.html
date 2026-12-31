@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>스피드 노노그램 | Games</title>
+  <meta name="description" content="5×5, 10×10, 15×15 스피드 노노그램. 같은 퍼즐을 먼저 완성하는 사람이 승리하는 실시간 레이스.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="nonogram.css">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+  <script type="module" src="game.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="back" href="../" aria-label="게임 목록"><svg class="icon"><use href="../shared/icons.svg#i-back"/></svg></a>
+    <h1>스피드 노노그램</h1>
+  </header>
+
+  <main id="lobby" class="lobby"></main>
+
+  <main id="game" class="game" hidden>
+    <div class="hud">
+      <div class="player me" aria-label="내 진행률">
+        <svg class="icon"><use href="../shared/icons.svg#i-check"/></svg>
+        <span class="score" id="my-pct">0%</span>
+      </div>
+      <div class="clock" aria-label="걸린 시간">
+        <svg class="icon"><use href="../shared/icons.svg#i-clock"/></svg>
+        <span id="clock-text">0:00.0</span>
+      </div>
+      <div class="player opp" id="opp-panel" aria-label="상대 진행률" hidden>
+        <div class="progress" aria-hidden="true"><i id="opp-bar"></i></div>
+        <svg class="icon"><use href="../shared/icons.svg#i-user"/></svg>
+        <span class="score" id="opp-pct">0%</span>
+      </div>
+    </div>
+
+    <div class="play">
+      <div class="board-wrap" id="board-wrap">
+        <div class="puzzle" id="puzzle">
+          <div class="corner" id="corner" aria-hidden="true">10×10</div>
+          <div class="col-clues" id="col-clues" aria-label="세로 힌트"></div>
+          <div class="row-clues" id="row-clues" aria-label="가로 힌트"></div>
+          <div class="board" id="board" role="grid" aria-label="노노그램 보드"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="tools" role="toolbar" aria-label="도구">
+          <button type="button" class="tool tool-fill" id="btn-fill" aria-pressed="true">
+            <span class="swatch fill-swatch" aria-hidden="true"></span>
+            <span>채우기</span>
+          </button>
+          <button type="button" class="tool tool-cross" id="btn-cross" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#i-x"/></svg>
+            <span>X 표시</span>
+          </button>
+          <button type="button" class="tool tool-undo" id="btn-undo" disabled aria-label="되돌리기">
+            <svg class="icon" aria-hidden="true"><use href="../shared/icons.svg#i-replay"/></svg>
+            <span>되돌리기</span>
+          </button>
+        </div>
+        <p class="hint-bar">드래그로 일자 채우기 · PC 우클릭 X 표시 · Space 전환</p>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

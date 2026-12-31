@@ -14,16 +14,24 @@
 .board-area { grid-area: board; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .draw-area { grid-area: draw; }
 .turn-extra { grid-area: extra; }
-.board-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 14px 0; }
+.turn-status { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.turn-pill { flex: none; padding: 3px 8px; border-radius: 4px; background: var(--accent); color: #fff; font-size: 12px; }
+.turn-pill.waiting { background: #e6eaf0; color: var(--muted); }
+.board-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; padding: 14px 14px 0; }
 .board-heading h2 { margin: 0; font-size: 14px; }
 .map-legend { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
-.map-legend .theirs { margin-left: 7px; }
+.map-legend .theirs, .pip-key { margin-left: 7px; }
+.pip-key { width: 9px; height: 9px; border: 2px solid var(--accent); border-radius: 50%; flex: none; }
 .selection-status { min-height: 36px; margin: 8px 14px 0; color: var(--accent); font-size: 12px; line-height: 1.6; }
-#board { display: block; width: 100%; max-height: 66dvh; aspect-ratio: 560 / 525; --target-color: var(--accent); }
+#board { display: block; width: 100%; max-height: 66dvh; aspect-ratio: 500 / 490; margin-top: 8px; --target-color: var(--accent); --sea: #f1f5f9; background: var(--sea); }
 #board.removing { --target-color: #b54708; }
-.route { fill: none; stroke: #d4dce5; stroke-width: 2; stroke-dasharray: 3 6; }
-.bridge-line { fill: none; stroke-width: 6; stroke-linecap: round; }
-.bridge.empty .bridge-line { stroke: none; }
+.route { fill: none; stroke: #c3cdd9; stroke-width: 2; stroke-dasharray: 3 6; }
+.bridge-line, .casing { fill: none; stroke-width: 6; stroke-linecap: round; }
+.casing { stroke: var(--sea); stroke-width: 11; }
+.bridge.empty .bridge-line, .bridge.empty .casing { stroke: none; }
+.bridge.fresh .casing { stroke: #ffd43b; stroke-width: 15; }
+.bridge.gone .route { stroke: var(--opp); stroke-width: 3; opacity: .55; }
+.bridge.gone.was-mine .route { stroke: var(--accent); }
 .bridge.mine .bridge-line { stroke: var(--accent); }
 .bridge.theirs .bridge-line { stroke: var(--opp); stroke-dasharray: 12 4; }
 .hit-area { fill: none; stroke: transparent; stroke-width: 22; pointer-events: stroke; }
@@ -34,26 +42,27 @@
 .island { cursor: default; }
 .island[role="button"] { cursor: pointer; }
 .island-hit { fill: transparent; stroke: transparent; pointer-events: all; }
-.land { fill: #e5ebf1; stroke: #b5c0ce; stroke-width: 1.5; stroke-linejoin: round; pointer-events: none; }
-.island.mine .land { fill: #dce9ff; stroke: var(--accent); }
-.island.theirs .land { fill: #ffecdd; stroke: var(--opp); }
+.land { fill: #fff; stroke: #a9b6c6; stroke-width: 1.5; stroke-linejoin: round; pointer-events: none; }
+.island.mine .land { fill: #c7dbff; stroke: var(--accent); stroke-width: 2; }
+.island.theirs .land { fill: #ffd9bd; stroke: var(--opp); stroke-width: 2; }
 .island.selected .land { fill: var(--accent); stroke: var(--accent); }
-.island.has-card:not(.selected) .land { stroke: #829fc7; stroke-width: 2; }
-.island.destination .land { fill: #eff5ff; stroke: var(--target-color); stroke-width: 3; }
-.removing .island.destination .land { fill: #fff2e7; }
-.island.destination .island-hit { stroke: var(--target-color); stroke-dasharray: 3 5; }
-.has-selection .island:not(.selected):not(.destination) { opacity: .5; }
+.island.destination .land { stroke: var(--target-color); stroke-width: 3.5; }
+.island.has-card:not(.selected):not(.destination) .land { stroke: #6f93cf; stroke-width: 2.5; }
+/* 섬 채움은 그대로 두어 아래로 지나는 다리가 비치지 않게 한다. */
+.has-selection .island:not(.selected):not(.destination) :is(.island-name, .pip) { opacity: .4; }
+.has-selection .island:not(.selected):not(.destination) .land { stroke-opacity: .4; }
+.pip { stroke-width: 1.5; pointer-events: none; }
+.pip.open { fill: #fff; stroke: #c3cdd9; }
+.pip.want { fill: #fff; stroke: var(--accent); stroke-width: 2; }
+.pip.mine { fill: var(--accent); stroke: var(--accent); }
+.pip.theirs { fill: var(--opp); stroke: var(--opp); }
 .island:focus-visible { outline: none; }
 .island:focus-visible .island-hit { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
 .island text { text-anchor: middle; pointer-events: none; }
-.island-name { font-size: 18px; font-weight: 650; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3; }
-.island-need { font-size: 12px; fill: var(--muted); paint-order: stroke; stroke: #fff; stroke-width: 2; }
-.island.mine .island-need { fill: var(--accent); }
-.island.theirs .island-need { fill: var(--opp); }
+.island-name { font-size: 18px; font-weight: 650; fill: var(--ink); paint-order: stroke; stroke: var(--sea); stroke-width: 4; }
 .target-mark { pointer-events: none; }
 .target-mark circle { fill: var(--target-color); }
 .target-mark text { fill: #fff; font-size: 19px; font-weight: 600; stroke: none; }
-.board-caption { margin: 0; padding: 0 12px 12px; color: var(--muted); text-align: center; font-size: 11px; line-height: 1.5; }
 .hand-area, .draw-area { min-width: 0; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
 #hand-count { color: var(--muted); font-size: 11px; font-weight: 400; }
 .mode-toggle { display: flex; gap: 2px; border: 1px solid var(--line); border-radius: 5px; padding: 2px; }
@@ -69,6 +78,10 @@
 .card-action { color: var(--accent); }
 .island-card.selected { background: #eff5ff; border-color: var(--accent); outline: 1px solid var(--accent); color: var(--accent); }
 .island-card:disabled { cursor: default; }
+.hand .island-card:disabled { opacity: .55; }
+@media (hover: hover) {
+  .island-card:not(:disabled):not(.selected):hover { background: #f5f8fc; border-color: #a9b6c6; }
+}
 .market-card:disabled, .deck-card:disabled { opacity: .45; }
 .hand-footer { min-height: 32px; display: flex; align-items: center; margin-top: 5px; }
 #hand-tip { font-size: 11px; color: var(--muted); line-height: 1.5; }
@@ -80,9 +93,9 @@
 .deck-symbol { width: 25px; height: 30px; display: grid; place-items: center; border: 1px dashed #a7b4c5; border-radius: 3px; font-size: 20px; }
 #draw-hint { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .empty-hand { grid-column: 1 / -1; margin: 16px 0; font-size: 12px; color: var(--muted); }
-.turn-actions { display: flex; justify-content: space-between; gap: 4px; }
-.turn-actions .btn { padding-left: 5px; padding-right: 5px; }
-.move-count, .score-history, .opponent-hand { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.turn-actions { display: flex; gap: 8px; }
+.turn-actions .btn { flex: 1; padding-left: 5px; padding-right: 5px; }
+.move-count, .score-history { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .score-history:empty { display: none; }
 .score-breakdown { color: var(--muted); font-size: 13px; line-height: 1.8; }
 .rules-dialog .credit { color: var(--muted); font-size: 12px; }
@@ -100,7 +113,6 @@
   .board-heading { padding: 12px 12px 0; }
   .selection-status { margin: 7px 12px 0; min-height: 36px; }
   #board { max-height: none; }
-  .board-caption { font-size: 10px; }
   .market .island-card { min-height: 82px; }
   .turn-extra { padding-bottom: 6px; }
 }

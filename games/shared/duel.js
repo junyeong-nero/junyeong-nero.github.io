@@ -11,7 +11,8 @@ const randomSeed = () => Math.floor(Math.random() * 2 ** 32);
 
 // cfg: {
 //   gameId,                       // peer id 네임스페이스
-//   rule, chips: [{ icon, text, label }], levels: bool,   // 로비 상단 그림/칩/난이도
+//   rule, chips: [{ icon, text, label }], levels: bool | [[id, icon, label]], // 로비 상단 그림/칩/난이도(또는 사이즈)
+//   levelsLabel: string, defaultLevel: string, // 커스텀 레벨일 때 접근성 라벨/기본값
 //   levelsSoloOnly: bool,             // 난이도를 혼자(AI) 할 때만 쓴다 → 방 화면에서는 숨김
 //   solo: { icon, label },            // 혼자 타일 (기본: 사람 아이콘 + '혼자')
 //   onStart({ seed, level, mode }),   // 새 판 (혼자/대결 모두, 대결은 양쪽 같은 seed·level)
@@ -22,14 +23,16 @@ const randomSeed = () => Math.floor(Math.random() * 2 ** 32);
 export function createDuel(cfg) {
   const lobby = document.getElementById('lobby');
   const game = document.getElementById('game');
+  const levelOpts = Array.isArray(cfg.levels) ? cfg.levels : cfg.levels ? LEVELS : null;
+  const defaultLevel = cfg.defaultLevel ?? (levelOpts && !levelOpts.some(([id]) => id === 'normal') ? levelOpts[0][0] : 'normal');
 
   lobby.innerHTML = `
     <div class="lobby-card">
       ${cfg.rule || ''}
       <div class="chips">${(cfg.chips || []).map((c) =>
         `<span class="chip" aria-label="${c.label}">${icon(c.icon)}${c.text}</span>`).join('')}</div>
-      ${cfg.levels ? `<div class="levels" data-ref="levels" role="radiogroup" aria-label="난이도">${LEVELS.map(([id, ic, label]) =>
-        `<button type="button" role="radio" data-level="${id}" aria-checked="${id === 'normal'}">${icon(ic)}${label}</button>`).join('')}</div>` : ''}
+      ${levelOpts ? `<div class="levels" data-ref="levels" role="radiogroup" aria-label="${cfg.levelsLabel || '난이도'}">${levelOpts.map(([id, ic, label]) =>
+        `<button type="button" role="radio" data-level="${id}" aria-checked="${id === defaultLevel}">${icon(ic)}${label}</button>`).join('')}</div>` : ''}
       <div class="stack" data-ref="menu">
         <div class="tiles">
           <button class="tile" data-ref="solo">${icon(cfg.solo?.icon || 'user')}<span>${cfg.solo?.label || '혼자'}</span></button>
@@ -81,7 +84,7 @@ export function createDuel(cfg) {
 
   const s = {
     mode: 'solo', // 'solo' | 'pvp'
-    level: 'normal', // 대결에서는 방장 기준
+    level: defaultLevel, // 대결에서는 방장 기준
     room: null,
     meReady: false,
     oppReady: false,
@@ -178,7 +181,8 @@ export function createDuel(cfg) {
 
   // ---------- 난이도 ----------
   function setLevel(level) {
-    s.level = LEVELS.some(([id]) => id === level) ? level : 'normal';
+    const valid = levelOpts || LEVELS;
+    s.level = valid.some(([id]) => id === level) ? level : defaultLevel;
     renderLevel();
   }
 

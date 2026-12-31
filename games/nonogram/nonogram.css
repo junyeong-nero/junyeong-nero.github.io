@@ -1,0 +1,369 @@
+/* 스피드 노노그램 전용 스타일 (공용은 ../shared/ui.css) */
+:root {
+  --n: 10;
+  --cell: 32px;
+  --clue-font: 14px;
+  --thin: #d5e4c8;
+  --thick: var(--field-border);
+  --fill: #243b1d;
+  --cross: #94a68c;
+  --active-clue: #dff0cc;
+  --active-cell: #f2f9ea;
+  --done-bg: #f3f7ee;
+  --err-bg: #fde3e1;
+}
+
+/* 로비 규칙 그림: 미니 5×5 노노그램 */
+.rule .mini-nono {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  gap: 3px;
+  align-items: end;
+  justify-items: end;
+}
+.rule .mini-cols {
+  display: grid;
+  grid-template-columns: repeat(5, 18px);
+  gap: 1px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  line-height: 1.1;
+}
+.rule .mini-cols span { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.rule .mini-rows {
+  display: grid;
+  grid-auto-rows: 18px;
+  gap: 1px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  padding-right: 3px;
+}
+.rule .mini-rows span { display: flex; align-items: center; justify-content: flex-end; gap: 3px; }
+.rule .mini-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 18px);
+  grid-auto-rows: 18px;
+  border: 2.5px solid var(--thick);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+.rule .mini-grid i {
+  display: block;
+  border-right: 1px solid var(--thin);
+  border-bottom: 1px solid var(--thin);
+  font-style: normal;
+  position: relative;
+}
+.rule .mini-grid i.f { background: var(--fill); }
+.rule .mini-grid i.x::before,
+.rule .mini-grid i.x::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 1.8px;
+  background: var(--cross);
+  border-radius: 2px;
+}
+.rule .mini-grid i.x::before { transform: translate(-50%, -50%) rotate(45deg); }
+.rule .mini-grid i.x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+/* 게임 레이아웃 */
+.play { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.board-wrap {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 2px 10px;
+  overflow: hidden;
+}
+
+.puzzle {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  align-items: stretch;
+  justify-items: stretch;
+  background: #fff;
+  border: 3px solid var(--thick);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 0 #d5e8c4;
+}
+
+.corner {
+  display: grid;
+  place-items: center;
+  padding: 4px 6px;
+  font-size: clamp(10px, calc(var(--cell) * .36), 13px);
+  font-weight: 800;
+  color: var(--muted);
+  background: #edf5e4;
+  border-right: 2px solid var(--thick);
+  border-bottom: 2px solid var(--thick);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 세로(열) 힌트 */
+.col-clues {
+  display: grid;
+  grid-template-columns: repeat(var(--n), var(--cell));
+  border-bottom: 2px solid var(--thick);
+  background: #f8fcf4;
+}
+.col-clue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(1px, calc(var(--cell) * .06), 3px);
+  padding: 4px 0 3px;
+  font-size: var(--clue-font);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--ink);
+  border-right: 1px solid var(--thin);
+  font-variant-numeric: tabular-nums;
+  transition: background-color .1s;
+}
+.col-clue:last-child { border-right: 0; }
+.col-clue.br5 { border-right: 2px solid var(--thick); }
+
+/* 가로(행) 힌트 */
+.row-clues {
+  display: grid;
+  grid-template-rows: repeat(var(--n), var(--cell));
+  border-right: 2px solid var(--thick);
+  background: #f8fcf4;
+}
+.row-clue {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(3px, calc(var(--cell) * .16), 7px);
+  padding: 0 6px 0 8px;
+  font-size: var(--clue-font);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  border-bottom: 1px solid var(--thin);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background-color .1s;
+}
+.row-clue:last-child { border-bottom: 0; }
+.row-clue.bb5 { border-bottom: 2px solid var(--thick); }
+
+/* 힌트 상태 */
+.row-clue.active, .col-clue.active { background: var(--active-clue); }
+.row-clue.done, .col-clue.done { background: var(--done-bg); color: var(--faint); }
+.row-clue.done.active, .col-clue.done.active { background: #e5f0d9; }
+.row-clue.error, .col-clue.error { background: var(--err-bg); color: var(--accent); }
+.clue-num { transition: opacity .12s; }
+.clue-num.matched { opacity: .28; }
+.row-clue.done .clue-num, .col-clue.done .clue-num { opacity: .42; }
+
+/* 메인 그리드 */
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--n), var(--cell));
+  grid-auto-rows: var(--cell);
+  background: #fff;
+  touch-action: none;
+  cursor: pointer;
+}
+.cell {
+  position: relative;
+  border-right: 1px solid var(--thin);
+  border-bottom: 1px solid var(--thin);
+  background: #fff;
+  transition: background-color .06s;
+}
+.cell.br5 { border-right: 2px solid var(--thick); }
+.cell.bb5 { border-bottom: 2px solid var(--thick); }
+.cell.last-col { border-right: 0; }
+.cell.last-row { border-bottom: 0; }
+
+.cell.hl { background: var(--active-cell); }
+.cell.hl-cur { background: #e1f2ce; }
+
+.cell.fill {
+  background: #fff;
+}
+.cell.fill::after {
+  content: "";
+  position: absolute;
+  inset: max(1px, calc(var(--cell) * .06));
+  border-radius: max(2px, calc(var(--cell) * .1));
+  background: var(--fill);
+  animation: fill-pop .12s ease-out;
+}
+@keyframes fill-pop {
+  0% { transform: scale(.72); }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.cell.cross::before,
+.cell.cross::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56%;
+  height: max(1.8px, calc(var(--cell) * .09));
+  background: var(--cross);
+  border-radius: 99px;
+}
+.cell.cross::before { transform: translate(-50%, -50%) rotate(45deg); }
+.cell.cross::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+/* 완성 연출: X가 사라지고 픽셀 아트가 선명하게 합쳐짐 */
+.puzzle.solved .cell { border-color: transparent; }
+.puzzle.solved .cell.cross::before,
+.puzzle.solved .cell.cross::after { opacity: 0; transition: opacity .25s; }
+.puzzle.solved .cell.fill::after {
+  inset: 0;
+  border-radius: 0;
+  background: var(--field-border);
+  transition: inset .25s, border-radius .25s, background-color .3s;
+}
+
+/* 상대 진행률 바 */
+.progress {
+  width: 64px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 99px;
+  background: #e3ebd9;
+  overflow: hidden;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--opp);
+  border-radius: 99px;
+  transition: width .25s;
+}
+.player.me { color: var(--field-border); }
+
+/* 하단 도구 바 */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+.tools {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: min(400px, 100%);
+}
+.tool {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 10px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--muted);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.tool:active:not(:disabled) { transform: translateY(1px); }
+.tool:disabled { opacity: .42; cursor: default; }
+.tool .icon { font-size: 19px; }
+.swatch {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  background: var(--fill);
+  flex: none;
+}
+.tool-fill[aria-pressed="true"] {
+  color: #fff;
+  background: var(--fill);
+  border-color: var(--fill);
+}
+.tool-fill[aria-pressed="true"] .swatch { background: #fff; }
+.tool-cross[aria-pressed="true"] {
+  color: #fff;
+  background: var(--field-border);
+  border-color: var(--field-border);
+}
+.tool-undo { flex: 0.85; }
+
+.hint-bar {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* 결과 카드 미니 완성 그림 */
+.result-art {
+  display: inline-grid;
+  grid-template-columns: repeat(var(--art-n), 1fr);
+  width: 96px;
+  height: 96px;
+  padding: 6px;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  gap: 1px;
+}
+.result-art i {
+  display: block;
+  border-radius: 1px;
+  background: transparent;
+}
+.result-art i.on { background: var(--fill); }
+
+.best-tag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: #fff1c2;
+  color: #9e6b00;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.result-scores { gap: 20px; }
+.result-scores b { font-size: clamp(26px, 8vw, 34px); }
+
+/* 모바일 작은 화면 */
+@media (max-width: 480px) {
+  .hint-bar { display: none; }
+  .tool { padding: 10px 8px; font-size: 14px; }
+}
+
+/* 가로로 돌린 폰: 판은 왼쪽, 도구는 오른쪽 */
+@media (orientation: landscape) and (max-height: 540px) {
+  .play { flex-direction: row; }
+  .board-wrap { padding: 0 8px 6px max(12px, env(safe-area-inset-left)); }
+  .controls {
+    justify-content: center;
+    width: min(170px, 32vw);
+    padding: 0 max(12px, env(safe-area-inset-right)) 8px 4px;
+  }
+  .tools { flex-direction: column; width: 100%; }
+  .tool { flex: none; padding: 11px 10px; }
+  .hint-bar { display: none; }
+}
