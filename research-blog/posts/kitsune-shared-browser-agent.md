@@ -9,7 +9,7 @@
 
 Coding agents can now drive a browser, but the usual setup gives them a browser of their own: Playwright launches a fresh Chromium or Firefox, signed in nowhere, and the agent owns every tab. That is the right design for testing. It is awkward when the task lives in your own browser: a page you are signed in to, a form half filled, a tab you want the agent to read but not touch.
 
-I wanted the opposite arrangement. The agent should be a guest in a browser the user keeps using. It should open its own tabs in the background, read the user's tabs when asked, and never move the user's view or type into the field they are typing in. Kitsune is that experiment. It started on 2026-10-16, reached v0.7.3 three weeks later, and was measured throughout with a separate benchmark, [kitsune-benchmark](https://github.com/junyeong-nero/kitsune-benchmark).
+I wanted the opposite arrangement. The agent should be a guest in a browser the user keeps using. It should open its own tabs in the background, read the user's tabs when asked, and never move the user's view or type into the field they are typing in. [Kitsune](https://github.com/junyeong-nero/kitsune) ([project page & docs](https://junyeong-nero.github.io/kitsune/)) is that experiment. It started on 2026-10-16, reached v0.7.3 three weeks later, and was measured throughout with a separate benchmark, [kitsune-benchmark](https://github.com/junyeong-nero/kitsune-benchmark).
 
 This post covers two parts of that work: the coexistence design and how I measured it, and the observation and token work that followed. The two turned out to be linked. Several of the token costs came from the coexistence rules, and the cheapest fix for one of them was a single sentence in a tool result.
 
@@ -168,3 +168,7 @@ The personal ratio is the one I watch most, and it is the least flattering. In t
 5. **Make the coexistence check a gate for every optimization.** Several costs came from the coexistence rules, and the cheapest fix for the hold was one sentence, not a weaker rule.
 
 The open question is the one the tab-naming experiment and v0.7.2 point to: how much of the remaining personal-task cost is the price of sharing a browser, and how much is interface the agent still has to work around? A held write, a refused tab switch and a stale reference after copying a tab all cost a round trip that a browser of its own would not. I would rather make that cost small than give up the shared browser to remove it.
+
+---
+
+*Code and latest releases: [junyeong-nero/kitsune](https://github.com/junyeong-nero/kitsune) · [Project page & docs](https://junyeong-nero.github.io/kitsune/) · [Benchmarks](https://github.com/junyeong-nero/kitsune-benchmark)*

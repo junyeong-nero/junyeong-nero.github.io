@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitsune | Junyeong Song</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="projects.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+
+<body>
+    <a href="../index.html" class="back-btn">← Back to Portfolio</a>
+
+    <main class="container project-detail">
+        <div class="project-header">
+            <span class="project-icon-large"><i data-lucide="panel-top"></i></span>
+            <div class="project-meta">
+                <h1>Kitsune</h1>
+                <span class="project-date">2026.10 - Present</span>
+            </div>
+        </div>
+
+        <section class="project-section">
+            <h2> Overview</h2>
+            <p>MCP server and Firefox add-on that lets coding agents (Claude Code, Codex, Pi, Cursor, OpenCode, and others) work in background tabs of the Firefox-based browser you already have open—Firefox, Zen, or LibreWolf—while your active tab stays read-only and untouched.</p>
+        </section>
+
+        <section class="project-section">
+            <h2> Technologies</h2>
+            <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">MCP</span>
+                <span class="tech-tag">WebExtensions</span>
+                <span class="tech-tag">Firefox / Gecko</span>
+                <span class="tech-tag">WebSocket</span>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2> Features</h2>
+            <ul class="feature-list">
+                <li><strong>Shared-Browser Coexistence</strong> - Agent tabs open in the background (collapsed into their own Firefox tab group) without stealing focus from your active tab.</li>
+                <li><strong>Read-Only User Tabs &amp; Explicit Handoff</strong> - User tabs block writes, navigation, scrolling, and closing by default until you approve a handoff in the toolbar popup, and you can take the tab back anytime.</li>
+                <li><strong>Code-First Minimal Tool Surface</strong> - Exposes <code>browser_run_python</code>, tab handoff (<code>browser_tabs</code>), and on-demand recovery (<code>browser_recover</code>) to cut per-turn token overhead and round trips.</li>
+                <li><strong>WebArena-Pro Benchmark</strong> - Across 18 WebArena-Pro tasks on 16 sites (Pi + Neon high, 2026-12-21), Kitsune led at 10/18 passed with 0 timeouts and 4.7×–6.2× less cache-inclusive input per attempt than single-action MCP servers.</li>
+            </ul>
+        </section>
+
+        <section class="project-section">
+            <h2> Links</h2>
+            <div class="project-links">
+                <a href="https://github.com/junyeong-nero/kitsune" target="_blank" rel="noopener" class="project-link">
+                     GitHub Repository
+                </a>
+                <a href="https://junyeong-nero.github.io/kitsune/" target="_blank" rel="noopener" class="project-link">
+                     Website &amp; Documentation
+                </a>
+                <a href="https://pypi.org/project/kitsune-browser-mcp/" target="_blank" rel="noopener" class="project-link">
+                     PyPI (kitsune-browser-mcp)
+                </a>
+                <a href="/research-blog/post.html?slug=kitsune-shared-browser-agent" class="project-link">
+                     Research Write-up
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>if (window.lucide) lucide.createIcons();</script>
+</body>
+
+</html>
