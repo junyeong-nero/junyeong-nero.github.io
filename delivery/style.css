@@ -103,6 +103,16 @@ main {
 
 .results { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 
+.more-btn {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.more-btn[hidden] { display: none; }
+
 .card {
   display: flex;
   align-items: center;
