@@ -4,6 +4,7 @@
 //   { [apt]: { [line]: { [number]: { apt, line, number, pwd } } } }
 
 const DB_URL = 'https://delivery-5e51d-default-rtdb.firebaseio.com/main.json';
+const SEARCH_STORAGE_KEY = 'delivery:search';
 
 const $ = (id) => document.getElementById(id);
 
@@ -129,13 +130,45 @@ async function refresh() {
   }
 }
 
+function loadQuery() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SEARCH_STORAGE_KEY) || 'null');
+    if (!saved || typeof saved !== 'object') return;
+    if (typeof saved.apt === 'string') qApt.value = saved.apt;
+    if (typeof saved.line === 'string') qLine.value = saved.line;
+    if (typeof saved.number === 'string') qNumber.value = saved.number;
+  } catch {
+    /* storage unavailable or corrupted */
+  }
+}
+
+function saveQuery() {
+  try {
+    const apt = qApt.value, line = qLine.value, number = qNumber.value;
+    if (!apt && !line && !number) {
+      localStorage.removeItem(SEARCH_STORAGE_KEY);
+    } else {
+      localStorage.setItem(SEARCH_STORAGE_KEY, JSON.stringify({ apt, line, number }));
+    }
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 // Search: re-fetch on submit, filter locally while typing.
 $('search-form').addEventListener('submit', (e) => {
   e.preventDefault();
+  saveQuery();
   document.activeElement?.blur();
   refresh();
 });
-for (const input of [qApt, qLine, qNumber]) input.addEventListener('input', render);
+for (const input of [qApt, qLine, qNumber]) {
+  input.addEventListener('input', () => {
+    saveQuery();
+    render();
+  });
+}
+window.addEventListener('pagehide', saveQuery);
 
 // Add / edit sheet
 const editDialog = $('edit-dialog');
@@ -220,4 +253,5 @@ confirmDialog.addEventListener('close', async () => {
 // Remove the service worker left over from the previous Flutter build.
 navigator.serviceWorker?.getRegistrations().then((regs) => regs.forEach((r) => r.unregister()));
 
+loadQuery();
 refresh();
